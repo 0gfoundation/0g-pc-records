@@ -1,4 +1,10 @@
-# The public commitment: router-api.0g.ai. A red run here is an alert.
+# The public commitment: router-api.0g.ai.
+#
+# For now it only archives evidence bundles. A bundle can be fetched only while
+# its CVM is running, so archiving starts now; the Certificate Transparency check
+# is switched on later (check-ct: true), after freezing ct/router-api.0g.ai.json
+# again. Until then a red run means the archive step failed: no side reachable,
+# a bundle that fails its checks, or a second bundle for a certificate.
 name: mainnet
 
 on:
@@ -14,4 +20,5 @@ jobs:
     uses: ./.github/workflows/_archive.yml
     with:
       domain: router-api.0g.ai
+      check-ct: false
     secrets: inherit

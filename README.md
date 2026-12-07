@@ -11,7 +11,11 @@ records are in [0g-pc-trust](https://github.com/0gfoundation/0g-pc-trust)
 | --- | --- | --- |
 | branch `evidence`, `evidence/<platform>/<domain>/<cert_sha256>/<quote_sha256>/` | one gateway evidence bundle per certificate | the archive workflows, automatically |
 | `main`, [`ct/router-api.0g.ai.json`](ct/router-api.0g.ai.json) | certificates for the domain that legitimately did not come from a gateway CVM, each with a public label, including those issued before archiving began | people, through reviewed pull requests |
-| `main`, [`.github/workflows/mainnet.yml`](.github/workflows/mainnet.yml) | the job that archives bundles and checks Certificate Transparency every 15 minutes | people, through reviewed pull requests |
+| `main`, [`.github/workflows/mainnet.yml`](.github/workflows/mainnet.yml) | the job that archives bundles every 15 minutes, and will check Certificate Transparency against them | people, through reviewed pull requests |
+
+> **Status:** bundles are being archived. The Certificate Transparency check for
+> `router-api.0g.ai` is not switched on yet; the section below describes it as it
+> will run.
 
 The `staging` workflow and its files track an internal test environment. They
 are not part of what this repository vouches for.
