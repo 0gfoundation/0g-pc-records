@@ -9,9 +9,17 @@ records are in [0g-pc-trust](https://github.com/0gfoundation/0g-pc-trust)
 
 | Where | What | Written by |
 | --- | --- | --- |
-| branch `evidence`, `evidence/<platform>/<domain>/<cert_sha256>/<quote_sha256>/` | one gateway evidence bundle per certificate | the [archive workflow](.github/workflows/archive.yml), automatically |
-| `main`, [`ct/known.json`](ct/known.json) | certificates for the domain that legitimately did not come from a gateway CVM, each with a public label, including those issued before archiving began | people, through reviewed pull requests |
-| `main`, [`.github/workflows/archive.yml`](.github/workflows/archive.yml) | the job that archives bundles and checks Certificate Transparency every 15 minutes | people, through reviewed pull requests |
+| branch `evidence`, `evidence/<platform>/<domain>/<cert_sha256>/<quote_sha256>/` | one gateway evidence bundle per certificate | the archive workflows, automatically |
+| `main`, `ct/<domain>.json` ([mainnet](ct/router-api.0g.ai.json), [staging](ct/router-api-staging.0g.ai.json)) | certificates for the domain that legitimately did not come from a gateway CVM, each with a public label, including those issued before archiving began | people, through reviewed pull requests |
+| `main`, [`.github/workflows/`](.github/workflows/) | the jobs that archive bundles and check Certificate Transparency every 15 minutes, one per environment | people, through reviewed pull requests |
+
+Two environments are tracked, each by its own workflow so that each goes red on
+its own:
+
+| Workflow | Domain | What it is |
+| --- | --- | --- |
+| [`mainnet`](.github/workflows/mainnet.yml) | `router-api.0g.ai` | the public commitment; a red run is an alert |
+| [`staging`](.github/workflows/staging.yml) | `router-api-staging.0g.ai` | a rehearsal lane, not a commitment: deploy and monitor changes that break the evidence chain show up here first |
 
 Each bundle directory holds:
 
@@ -39,7 +47,7 @@ domain was obtained by an attested gateway and not by someone else.
 
 **Every certificate for the domain is accounted for, and nothing more.** The
 check lists every certificate Certificate Transparency knows for the domain and
-requires each one to have a bundle on file, to be listed in `ct/known.json`, or
+requires each one to have a bundle on file, to be listed in `ct/<domain>.json`, or
 to be a wildcard certificate (a [documented gap](https://github.com/0gfoundation/0g-pc-trust/blob/main/docs/trust-model.md#known-gaps)).
 A certificate that is none of these fails the run.
 
@@ -65,7 +73,7 @@ What holds regardless:
 - **A forged bundle cannot hide the genuine one.** Every distinct bundle is kept,
   so the real quote is archived next to any forgery, ready for verification.
 - **Nothing is excused by date.** Certificates that predate the archive are listed
-  in `ct/known.json` by hash, frozen once and reviewed, not by the `not_before`
+  in `ct/<domain>.json` by hash, frozen once and reviewed, not by the `not_before`
   date their CA chose.
 
 ## Checking the records yourself
@@ -74,5 +82,5 @@ What holds regardless:
 go install github.com/0gfoundation/0g-pc-trust/monitor/cmd/pctrust-monitor@<commit>
 git clone https://github.com/0gfoundation/0g-pc-records && cd 0g-pc-records
 git worktree add store origin/evidence
-pctrust-monitor ctcheck -domain router-api.0g.ai -archive store -known ct/known.json
+pctrust-monitor ctcheck -domain router-api.0g.ai -archive store -known ct/router-api.0g.ai.json
 ```

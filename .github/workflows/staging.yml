@@ -1,0 +1,20 @@
+# Rehearsal lane: router-api-staging.0g.ai. Not a public commitment. It runs the
+# same checks so that a deploy or monitor change that breaks the evidence chain
+# shows up here before mainnet. A side on the ACME staging CA is not publicly
+# trusted and is skipped with a warning; if every side is, this run fails.
+name: staging
+
+on:
+  schedule:
+    - cron: "7-59/15 * * * *" # offset from mainnet; both write the evidence branch
+  workflow_dispatch: # the deploy scripts trigger it after a staging side comes up
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    uses: ./.github/workflows/_archive.yml
+    with:
+      domain: router-api-staging.0g.ai
+    secrets: inherit
