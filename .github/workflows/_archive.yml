@@ -32,6 +32,11 @@ on:
         required: false
         type: string
         default: integratenetwork.work
+      check-ct:
+        description: check Certificate Transparency against the archive; false archives only
+        required: false
+        type: boolean
+        default: true
 
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
@@ -84,7 +89,7 @@ jobs:
           git -C store push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
 
       - name: Check Certificate Transparency
-        if: always()
+        if: always() && inputs.check-ct
         env:
           CERTSPOTTER_API_TOKEN: ${{ secrets.CERTSPOTTER_API_TOKEN }}
         run: pctrust-monitor ctcheck -domain "$DOMAIN" -archive store -known "ct/$DOMAIN.json"
