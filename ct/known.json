@@ -92,8 +92,8 @@
     },
     {
       "cert_sha256": "b72b1a5443d3e19c02a94fa8f2ab98881cecb4d53ffb7d2459499874fc7f6684",
-      "label": "issued before archiving began",
-      "note": "baseline 2026-12-07: not_before 2026-09-22, issuer Google Trust Services"
+      "label": "GCP Cloud Run (pre-TEE origin, rollback target)",
+      "note": "Google-managed certificate for the Cloud Run domain mapping that served router-api.0g.ai before the TEE gateway. Private key held by Google, outside any TEE. The mapping is kept as a rollback target; DNS no longer points to it. Expires 2026-12-21. See 0g-router docs/e2ee-global-entry-design.zh.md section 4."
     }
   ]
 }
