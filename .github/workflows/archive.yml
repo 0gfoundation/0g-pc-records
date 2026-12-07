@@ -1,0 +1,79 @@
+# Archives gateway evidence bundles and checks Certificate Transparency against
+# the archive. A red run is the alert.
+#
+# Every 15 minutes, and on demand (the deploy scripts trigger it after a side
+# comes up), it fetches the evidence bundle from the gateway domain and from every
+# blue/green side, commits any new one to the `evidence` branch, then lists every
+# certificate CT knows for the domain and fails on any it cannot explain.
+#
+# Bundles go to the `evidence` branch, not main: main takes changes only through
+# pull requests, and the bot writes without review. Nothing it writes needs
+# trusting: every stored bundle is re-verified from its bytes on every run.
+name: archive
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive
+  cancel-in-progress: false
+
+env:
+  # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
+  # commit. Change it only in a pull request.
+  MONITOR_REF: 600c997bced634e76bcfedd1062d96d2c66e4b26
+  DOMAIN: router-api.0g.ai
+  DSTACK_ZONE: integratenetwork.work
+  # The day archiving began. A certificate issued before it cannot have a bundle.
+  ARCHIVE_SINCE: "2026-12-07"
+  EVIDENCE_BRANCH: evidence
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: false
+
+      - name: Install pctrust-monitor
+        run: go install "github.com/0gfoundation/0g-pc-trust/monitor/cmd/pctrust-monitor@${MONITOR_REF}"
+
+      - name: Check out the evidence branch
+        run: |
+          if git ls-remote --exit-code --heads origin "$EVIDENCE_BRANCH" >/dev/null; then
+            git fetch --depth=1 origin "$EVIDENCE_BRANCH"
+            git worktree add -B "$EVIDENCE_BRANCH" store FETCH_HEAD
+          else
+            git worktree add --orphan -b "$EVIDENCE_BRANCH" store
+          fi
+
+      - name: Archive evidence bundles
+        run: pctrust-monitor archive -domain "$DOMAIN" -out store -dstack-zone "$DSTACK_ZONE"
+
+      - name: Commit new bundles
+        if: always()
+        run: |
+          [ -d store/evidence ] || exit 0
+          git -C store add evidence
+          if git -C store diff --cached --quiet; then exit 0; fi
+          git -C store -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "evidence: archive new bundles"
+          git -C store push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
+
+      - name: Check Certificate Transparency
+        if: always()
+        env:
+          CERTSPOTTER_API_TOKEN: ${{ secrets.CERTSPOTTER_API_TOKEN }}
+        run: |
+          pctrust-monitor ctcheck -domain "$DOMAIN" -archive store \
+            -known ct/known.json -since "$ARCHIVE_SINCE"
