@@ -92,8 +92,8 @@
     },
     {
       "cert_sha256": "87d294dd6d4a7328552ef19d2c550c11345adbaac25da434b744936206463e5f",
-      "label": "GCP Cloud Run (pre-TEE staging origin, presumed)",
-      "note": "Google-managed certificate, presumably for the Cloud Run domain mapping that served router-api-staging.0g.ai before the name was moved to the staging TEE gateway (0g-router docs/e2ee-global-entry-design.zh.md section 4). Private key held by Google, outside any TEE. Expires 2026-12-12."
+      "label": "GCP Cloud Run (pre-TEE staging origin, rollback target)",
+      "note": "Google-managed certificate for the Cloud Run domain mapping that served router-api-staging.0g.ai before the staging TEE gateway. Private key held by Google, outside any TEE. The mapping is kept as a rollback target; DNS no longer points to it. Expires 2026-12-12. See 0g-router docs/e2ee-global-entry-design.zh.md section 4."
     }
   ]
 }
