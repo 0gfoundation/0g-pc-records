@@ -43,7 +43,7 @@ on:
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: b9dbb5bfd27e10eff226e197162c2a9baab414e9
+  MONITOR_REF: 47466cb8c6cf05d617e7018198c8972271d9358f
   EVIDENCE_BRANCH: evidence
   # cosign, which obtains the quote timestamps: the release binary from
   # github.com/sigstore/cosign, pinned by SHA-256. To change it, verify the new
