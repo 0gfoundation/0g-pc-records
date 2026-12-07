@@ -7,8 +7,12 @@
 # certificate CT knows for the domain and fails on any it cannot explain.
 #
 # Bundles go to the `evidence` branch, not main: main takes changes only through
-# pull requests, and the bot writes without review. Nothing it writes needs
-# trusting: every stored bundle is re-verified from its bytes on every run.
+# pull requests, and the bot writes without review.
+#
+# Quotes are not verified yet. A bundle on file is not evidence that a
+# certificate came from a CVM, and anyone who can write to the evidence branch,
+# or steer what the archiver fetches, can file one. A green run means every
+# certificate is accounted for, nothing more. See the README.
 name: archive
 
 on:
@@ -26,11 +30,9 @@ concurrency:
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: 600c997bced634e76bcfedd1062d96d2c66e4b26
+  MONITOR_REF: 89555227b7ad3d1c48f0855c47c495c8c32730c2
   DOMAIN: router-api.0g.ai
   DSTACK_ZONE: integratenetwork.work
-  # The day archiving began. A certificate issued before it cannot have a bundle.
-  ARCHIVE_SINCE: "2026-12-07"
   EVIDENCE_BRANCH: evidence
 
 jobs:
@@ -75,5 +77,4 @@ jobs:
         env:
           CERTSPOTTER_API_TOKEN: ${{ secrets.CERTSPOTTER_API_TOKEN }}
         run: |
-          pctrust-monitor ctcheck -domain "$DOMAIN" -archive store \
-            -known ct/known.json -since "$ARCHIVE_SINCE"
+          pctrust-monitor ctcheck -domain "$DOMAIN" -archive store -known ct/known.json

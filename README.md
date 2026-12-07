@@ -9,8 +9,8 @@ records are in [0g-pc-trust](https://github.com/0gfoundation/0g-pc-trust)
 
 | Where | What | Written by |
 | --- | --- | --- |
-| branch `evidence`, `evidence/<platform>/<domain>/<cert_sha256>/` | one gateway evidence bundle per certificate | the [archive workflow](.github/workflows/archive.yml), automatically |
-| `main`, [`ct/known.json`](ct/known.json) | certificates for the domain that legitimately did not come from a gateway CVM, each with a public label | people, through reviewed pull requests |
+| branch `evidence`, `evidence/<platform>/<domain>/<cert_sha256>/<quote_sha256>/` | one gateway evidence bundle per certificate | the [archive workflow](.github/workflows/archive.yml), automatically |
+| `main`, [`ct/known.json`](ct/known.json) | certificates for the domain that legitimately did not come from a gateway CVM, each with a public label, including those issued before archiving began | people, through reviewed pull requests |
 | `main`, [`.github/workflows/archive.yml`](.github/workflows/archive.yml) | the job that archives bundles and checks Certificate Transparency every 15 minutes | people, through reviewed pull requests |
 
 Each bundle directory holds:
@@ -22,9 +22,11 @@ meta.json    when and where it was first seen, and a summary
 ```
 
 `<cert_sha256>` is the SHA-256 of the leaf certificate in DER form, the value
-Certificate Transparency tools show for a certificate. A directory is written once
-and never changed. `meta.json` is a convenience: checks recompute everything from
-`bundle/`.
+Certificate Transparency tools show for a certificate; `<quote_sha256>` is the
+SHA-256 of `quote.json`. A certificate can have more than one bundle, and the run
+that stores a second one fails so that someone looks at it. A directory is written
+once and never changed. `meta.json` is a convenience: checks recompute everything
+from `bundle/`.
 
 ## Why it exists
 
@@ -33,23 +35,35 @@ bundle that binds the certificate to a TDX quote. The bundle disappears when the
 CVM does. Archiving it is what lets anyone check, later, that a certificate for the
 domain was obtained by an attested gateway and not by someone else.
 
-## What the records do not need you to trust
+## What a green run means today
 
-- **The bundles authenticate themselves.** Every file is bound by `sha256sum.txt`,
-  and its digest is in the quote's `report_data`. A bundle cannot be made up
-  without a TDX quote over it. Every run re-verifies every stored bundle and fails
-  if one no longer verifies.
-- **Certificate Transparency is the reference, not this repository.** Every
-  publicly trusted certificate is logged, so the check runs the other way: it
-  lists every certificate CT knows for the domain and requires each one to be
-  archived, explained in `ct/known.json`, or older than archiving. A certificate
-  missing from here is reported, not hidden.
-- **Deleting records only produces alerts.** Removing a bundle turns its
-  certificate into an unexplained one.
+**Every certificate for the domain is accounted for, and nothing more.** The
+check lists every certificate Certificate Transparency knows for the domain and
+requires each one to have a bundle on file, to be listed in `ct/known.json`, or
+to be a wildcard certificate (a [documented gap](https://github.com/0gfoundation/0g-pc-trust/blob/main/docs/trust-model.md#known-gaps)).
+A certificate that is none of these fails the run.
 
-Not checked here: the quote's signature and measurements, and whether they match
-a published release. Those checks belong to `pcverify cert` and the verification
-SDKs in 0g-pc-trust.
+**A bundle on file does not yet show that a certificate came from a CVM.** The
+checks here confirm that a bundle is internally consistent: its files match
+`sha256sum.txt`, the quote's `report_data` field carries that file's digest, and
+the certificate names the domain. They do not verify the quote's signature or its
+measurements, so anyone can make a bundle that passes for any certificate. Whoever
+can write to the `evidence` branch, control the DNS the archiver follows, or
+intercept its connections can therefore file one for a certificate of their own
+and keep it from being reported. Closing this takes verifying each quote (its
+DCAP signature, then its measurements and compose hash against the published
+releases), which is what `pcverify cert` in 0g-pc-trust is for.
+
+What holds regardless:
+
+- **Certificate Transparency is the reference, not this repository.** Deleting a
+  bundle turns its certificate into an unexplained one; changing one makes every
+  later run fail.
+- **A forged bundle cannot hide the genuine one.** Every distinct bundle is kept,
+  so the real quote is archived next to any forgery, ready for verification.
+- **Nothing is excused by date.** Certificates that predate the archive are listed
+  in `ct/known.json` by hash, frozen once and reviewed, not by the `not_before`
+  date their CA chose.
 
 ## Checking the records yourself
 
@@ -57,6 +71,5 @@ SDKs in 0g-pc-trust.
 go install github.com/0gfoundation/0g-pc-trust/monitor/cmd/pctrust-monitor@<commit>
 git clone https://github.com/0gfoundation/0g-pc-records && cd 0g-pc-records
 git worktree add store origin/evidence
-pctrust-monitor ctcheck -domain router-api.0g.ai -archive store \
-    -known ct/known.json -since 2026-12-07
+pctrust-monitor ctcheck -domain router-api.0g.ai -archive store -known ct/known.json
 ```
