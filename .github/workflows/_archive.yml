@@ -1,12 +1,14 @@
-# Archives gateway evidence bundles and checks Certificate Transparency against
-# the archive. A red run is the alert.
+# Archives one gateway domain's evidence bundles and checks Certificate
+# Transparency against the archive. Called by mainnet.yml and staging.yml, each
+# on its own schedule, so that each environment goes red on its own. A red run is
+# the alert.
 #
-# Every 15 minutes, and on demand (the deploy scripts trigger it after a side
-# comes up), it fetches the evidence bundle from every blue/green side at its
-# platform address (never from the gateway domain, where a holder of a mis-issued
+# It fetches the evidence bundle from every blue/green side at its platform
+# address (never from the gateway domain, where a holder of a mis-issued
 # certificate could serve one of their own), commits any new one to the
 # `evidence` branch, then lists every certificate CT knows for the domain and
-# fails on any it cannot explain.
+# fails on any it cannot explain. Certificates explained by hand, including those
+# issued before archiving began, are in ct/<domain>.json.
 #
 # Bundles go to the `evidence` branch, not main: main takes changes only through
 # pull requests, and the bot writes without review.
@@ -16,32 +18,38 @@
 # control the zone the side records are in, or intercept the archiver's
 # connections to the platform can file one. A green run means every
 # certificate is accounted for, nothing more. See the README.
-name: archive
+name: archive (shared)
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
-  workflow_dispatch:
-
-permissions:
-  contents: write
-
-concurrency:
-  group: archive
-  cancel-in-progress: false
+  workflow_call:
+    inputs:
+      domain:
+        description: gateway domain, e.g. router-api.0g.ai
+        required: true
+        type: string
+      dstack-zone:
+        description: zone holding the blue/green side records
+        required: false
+        type: string
+        default: integratenetwork.work
 
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: 68bedf956ad2677eb59cec8ba4723710cf9d549b
-  DOMAIN: router-api.0g.ai
-  DSTACK_ZONE: integratenetwork.work
+  MONITOR_REF: 7fea5ade578958d5bc8e748d0f9ac5fe5557b352
   EVIDENCE_BRANCH: evidence
 
 jobs:
   archive:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Every environment commits to the one evidence branch; one run at a time.
+    concurrency:
+      group: evidence-branch
+      cancel-in-progress: false
+    env:
+      DOMAIN: ${{ inputs.domain }}
+      DSTACK_ZONE: ${{ inputs.dstack-zone }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-go@v5
@@ -72,12 +80,11 @@ jobs:
           if git -C store diff --cached --quiet; then exit 0; fi
           git -C store -c user.name="github-actions[bot]" \
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "evidence: archive new bundles"
+            commit -q -m "evidence: archive new bundles for $DOMAIN"
           git -C store push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
 
       - name: Check Certificate Transparency
         if: always()
         env:
           CERTSPOTTER_API_TOKEN: ${{ secrets.CERTSPOTTER_API_TOKEN }}
-        run: |
-          pctrust-monitor ctcheck -domain "$DOMAIN" -archive store -known ct/known.json
+        run: pctrust-monitor ctcheck -domain "$DOMAIN" -archive store -known "ct/$DOMAIN.json"

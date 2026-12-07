@@ -1,0 +1,99 @@
+{
+  "certs": [
+    {
+      "cert_sha256": "ca7c5b47351f17771705ca1e687b5475c14330449fb02e45eed1a5caf1420759",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-11-30, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "1455ecaf4d351939e131e689af4cdb1138f8b4e901ab33fd33a477e5e815980c",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-11-22, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "b8c1dade902da20caadafd3edcac83f3c550d0caad314abc9c493d91c07bd324",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-11-22, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "6efd0b003d4821769ffdec1be375713a9e28765de157fa31fbb44d369ca9c8b0",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-11-20, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "305c419506838d27a45204bfbc8e10d47db44361de5dfabdbe8dee03fc91737f",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-11-20, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "9e25902c99533a1846a55ca84ee35d802c1570ea38c2a2ff16b77da00238be7e",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-11-19, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "d9ad2e9a0967b67dec36444ed06979b6a4cbe329948d15ea603fb06ab97e27e6",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-11-18, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "e5e52733058982a27ac3a17803a67d85d637d5384e5beddfe95928dd94f9b244",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-11-12, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "44a5be2ccb42fcc5a3015e66eb0e1e1cf6fa0cd53961bf93e8dd89ad2e238553",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-11-11, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "4b0e1a88531e7a71550a1093ac5456656c50dc7fd62e50a3c615f0d9d66263ee",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-11-05, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "fc9ffea5e00740191d541fbf5f01802f48d4c56a40f01e73312bc5db1ada0adc",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-10-28, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "037093da43f07b5bf460dda64064a3ffafe12b26cb5389ce92527519f59d77d7",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-10-21, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "a8b3a44a644314179bff0b5ca484c3f3cb3359b569372d044c95330870e6e05b",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-10-19, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "810e2fb92b2889f19977cb9d0af79c578a02d26b37394696519543f46df13eec",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-10-19, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "318af677379d0ffc713af7d5f304a10250a5e95eee7d7e94dc0167d7af98b467",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-10-08, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "df1d0f40afb855b5dbea69074d724788697927a26a14e48b2a72dfe50a760472",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-09-29, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "95baed0dfec42d519382d16061f96e4767efc6daacb9db6ed6e685a9cdf2e250",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-09-28, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "26e1cadd5bebdc0c2092a507f54c5edb41fd1487a3771c36f8649a04bf83af42",
+      "label": "issued before archiving began",
+      "note": "baseline 2026-12-07: not_before 2026-09-22, issuer Let's Encrypt"
+    },
+    {
+      "cert_sha256": "87d294dd6d4a7328552ef19d2c550c11345adbaac25da434b744936206463e5f",
+      "label": "GCP Cloud Run (pre-TEE staging origin, presumed)",
+      "note": "Google-managed certificate, presumably for the Cloud Run domain mapping that served router-api-staging.0g.ai before the name was moved to the staging TEE gateway (0g-router docs/e2ee-global-entry-design.zh.md section 4). Private key held by Google, outside any TEE. Expires 2026-12-12."
+    }
+  ]
+}

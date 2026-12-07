@@ -1,0 +1,17 @@
+# The public commitment: router-api.0g.ai. A red run here is an alert.
+name: mainnet
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: # the deploy scripts trigger it after a mainnet side comes up
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    uses: ./.github/workflows/_archive.yml
+    with:
+      domain: router-api.0g.ai
+    secrets: inherit
