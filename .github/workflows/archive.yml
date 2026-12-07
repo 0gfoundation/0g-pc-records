@@ -2,16 +2,19 @@
 # the archive. A red run is the alert.
 #
 # Every 15 minutes, and on demand (the deploy scripts trigger it after a side
-# comes up), it fetches the evidence bundle from the gateway domain and from every
-# blue/green side, commits any new one to the `evidence` branch, then lists every
-# certificate CT knows for the domain and fails on any it cannot explain.
+# comes up), it fetches the evidence bundle from every blue/green side at its
+# platform address (never from the gateway domain, where a holder of a mis-issued
+# certificate could serve one of their own), commits any new one to the
+# `evidence` branch, then lists every certificate CT knows for the domain and
+# fails on any it cannot explain.
 #
 # Bundles go to the `evidence` branch, not main: main takes changes only through
 # pull requests, and the bot writes without review.
 #
 # Quotes are not verified yet. A bundle on file is not evidence that a
 # certificate came from a CVM, and anyone who can write to the evidence branch,
-# or steer what the archiver fetches, can file one. A green run means every
+# control the zone the side records are in, or intercept the archiver's
+# connections to the platform can file one. A green run means every
 # certificate is accounted for, nothing more. See the README.
 name: archive
 
@@ -30,7 +33,7 @@ concurrency:
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: 89555227b7ad3d1c48f0855c47c495c8c32730c2
+  MONITOR_REF: 68bedf956ad2677eb59cec8ba4723710cf9d549b
   DOMAIN: router-api.0g.ai
   DSTACK_ZONE: integratenetwork.work
   EVIDENCE_BRANCH: evidence

@@ -48,9 +48,12 @@ checks here confirm that a bundle is internally consistent: its files match
 `sha256sum.txt`, the quote's `report_data` field carries that file's digest, and
 the certificate names the domain. They do not verify the quote's signature or its
 measurements, so anyone can make a bundle that passes for any certificate. Whoever
-can write to the `evidence` branch, control the DNS the archiver follows, or
-intercept its connections can therefore file one for a certificate of their own
-and keep it from being reported. Closing this takes verifying each quote (its
+can write to the `evidence` branch, control the zone the side records are
+published in (`integratenetwork.work`), or intercept the archiver's connections
+to the platform can therefore file one for a certificate of their own and keep it
+from being reported. Holding a certificate for `router-api.0g.ai` and controlling
+where that name points is not enough: bundles are fetched only from each side's
+platform address, never from the domain. Closing this takes verifying each quote (its
 DCAP signature, then its measurements and compose hash against the published
 releases), which is what `pcverify cert` in 0g-pc-trust is for.
 
