@@ -42,7 +42,7 @@ on:
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: e5049f5cd63d86d9b4a6e1bcbf0a33f3166bd531
+  MONITOR_REF: 80c81bf93374265e06957a96f094cc9fe3ebfbcc
   EVIDENCE_BRANCH: evidence
 
 jobs:
