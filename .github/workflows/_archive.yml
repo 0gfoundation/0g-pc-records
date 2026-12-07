@@ -42,7 +42,7 @@ on:
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: c6c22ca1118404331096d2374793b3345d7be0ac
+  MONITOR_REF: c085e61d798fe77c7f82da95d44bdbb492ad1af8
   EVIDENCE_BRANCH: evidence
   # cosign from github.com/sigstore/cosign, which obtains the quote timestamps.
   # The callers grant id-token: write for it: signing is keyless, and the
@@ -52,7 +52,8 @@ env:
 jobs:
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Under the 15-minute schedule, so runs do not queue up behind each other.
+    timeout-minutes: 12
     # Every environment commits to the one evidence branch; one run at a time.
     concurrency:
       group: evidence-branch
@@ -69,16 +70,18 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
         with:
-          go-version: "1.24"
-          cache: false
+          # cosign needs Go 1.27; the monitor builds with it too.
+          go-version: "1.27"
+          # The module and build caches, keyed on this file, which
+          # pins both tools: cosign is compiled when a version changes, not on every
+          # run.
+          cache: true
+          cache-dependency-path: .github/workflows/_archive.yml
 
       - name: Install pctrust-monitor
         run: go install "github.com/0gfoundation/0g-pc-trust/monitor/cmd/pctrust-monitor@${MONITOR_REF}"
 
       - name: Install cosign
-        env:
-          # cosign needs a newer Go than the monitor; let go install fetch it.
-          GOTOOLCHAIN: auto
         run: go install "github.com/sigstore/cosign/v3/cmd/cosign@${COSIGN_VERSION}"
 
       - name: Check out the evidence branch
