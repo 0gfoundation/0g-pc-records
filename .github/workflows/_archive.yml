@@ -42,7 +42,7 @@ on:
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: 19d20fe8bcf5d69391858dabb19ecf154f57db24
+  MONITOR_REF: c6c22ca1118404331096d2374793b3345d7be0ac
   EVIDENCE_BRANCH: evidence
   # cosign from github.com/sigstore/cosign, which obtains the quote timestamps.
   # The callers grant id-token: write for it: signing is keyless, and the
