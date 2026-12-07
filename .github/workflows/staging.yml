@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # keyless signing of the quote timestamps (_archive.yml)
 
 jobs:
   archive:

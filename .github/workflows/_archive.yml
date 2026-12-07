@@ -6,8 +6,8 @@
 # It fetches the evidence bundle from every blue/green side at its platform
 # address (never from the gateway domain, where a holder of a mis-issued
 # certificate could serve one of their own), commits any new one to the
-# `evidence` branch together with its app-compose.json and Intel's DCAP
-# collateral, then lists every certificate CT knows for the domain and
+# `evidence` branch together with its app-compose.json, Intel's DCAP
+# collateral and a Sigstore timestamp over its quote, then lists every certificate CT knows for the domain and
 # fails on any it cannot explain. Certificates explained by hand, including those
 # issued before archiving began, are in ct/<domain>.json.
 #
@@ -42,13 +42,17 @@ on:
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: 80c81bf93374265e06957a96f094cc9fe3ebfbcc
+  MONITOR_REF: 19d20fe8bcf5d69391858dabb19ecf154f57db24
   EVIDENCE_BRANCH: evidence
+  # cosign from github.com/sigstore/cosign, which obtains the quote timestamps.
+  # The callers grant id-token: write for it: signing is keyless, and the
+  # certificate names the calling workflow.
+  COSIGN_VERSION: v3.1.4
 
 jobs:
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     # Every environment commits to the one evidence branch; one run at a time.
     concurrency:
       group: evidence-branch
@@ -71,6 +75,12 @@ jobs:
       - name: Install pctrust-monitor
         run: go install "github.com/0gfoundation/0g-pc-trust/monitor/cmd/pctrust-monitor@${MONITOR_REF}"
 
+      - name: Install cosign
+        env:
+          # cosign needs a newer Go than the monitor; let go install fetch it.
+          GOTOOLCHAIN: auto
+        run: go install "github.com/sigstore/cosign/v3/cmd/cosign@${COSIGN_VERSION}"
+
       - name: Check out the evidence branch
         run: |
           if git ls-remote --exit-code --heads origin "$EVIDENCE_BRANCH" >/dev/null; then
@@ -81,7 +91,9 @@ jobs:
           fi
 
       - name: Archive evidence bundles
-        run: pctrust-monitor archive -domain "$DOMAIN" -out store -dstack-zone "$DSTACK_ZONE"
+        run: |
+          pctrust-monitor archive -domain "$DOMAIN" -out store -dstack-zone "$DSTACK_ZONE" \
+            -cosign "$(go env GOPATH)/bin/cosign"
 
       - name: Commit new bundles
         if: always()
