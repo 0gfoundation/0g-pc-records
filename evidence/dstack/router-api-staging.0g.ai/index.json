@@ -13,6 +13,9 @@
       "compose_hash": "bb19c75e19907b84121b77e6803ceb99b42bc0acf9f4289cd5149d233412650c",
       "collateral": [
         "20261207T072019Z.json"
+      ],
+      "timestamps": [
+        "20261207T133919Z.sigstore.json"
       ]
     },
     {
@@ -25,6 +28,9 @@
       "compose_hash": "817854452dd391efd049e5871f3a6a4ea49fc330e736a8da123b1f23cc4b4bbe",
       "collateral": [
         "20261207T072019Z.json"
+      ],
+      "timestamps": [
+        "20261207T133919Z.sigstore.json"
       ]
     }
   ],
