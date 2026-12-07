@@ -6,7 +6,8 @@
 # It fetches the evidence bundle from every blue/green side at its platform
 # address (never from the gateway domain, where a holder of a mis-issued
 # certificate could serve one of their own), commits any new one to the
-# `evidence` branch, then lists every certificate CT knows for the domain and
+# `evidence` branch together with its app-compose.json and Intel's DCAP
+# collateral, then lists every certificate CT knows for the domain and
 # fails on any it cannot explain. Certificates explained by hand, including those
 # issued before archiving began, are in ct/<domain>.json.
 #
@@ -41,7 +42,7 @@ on:
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: 7fea5ade578958d5bc8e748d0f9ac5fe5557b352
+  MONITOR_REF: e5049f5cd63d86d9b4a6e1bcbf0a33f3166bd531
   EVIDENCE_BRANCH: evidence
 
 jobs:

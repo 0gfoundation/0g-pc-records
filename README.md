@@ -23,17 +23,24 @@ are not part of what this repository vouches for.
 Each bundle directory holds:
 
 ```
-bundle/      every file of the evidence bundle, byte for byte as the CVM served it
-             (sha256sum.txt, quote.json, acme-account.json, cert-<domain>.pem)
-meta.json    when and where it was first seen, and a summary
+bundle/                  every file of the evidence bundle, byte for byte as the CVM served it
+                         (sha256sum.txt, quote.json, acme-account.json, cert-<domain>.pem)
+app-compose.json         the deployment manifest the quote's compose hash names
+collateral/<time>.json   Intel's DCAP collateral for the quote, captured when first seen
+meta.json                when and where it was first seen, and a summary
 ```
 
 `<cert_sha256>` is the SHA-256 of the leaf certificate in DER form, the value
 Certificate Transparency tools show for a certificate; `<quote_sha256>` is the
 SHA-256 of `quote.json`. A certificate can have more than one bundle, and the run
-that stores a second one fails so that someone looks at it. A directory is written
-once and never changed. `meta.json` is a convenience: checks recompute everything
-from `bundle/`.
+that stores a second one fails so that someone looks at it. `bundle/` and
+`meta.json` are written once and never changed; `app-compose.json` and collateral
+are added when missing and never replaced. They are what a later check needs once
+the CVM is gone: the manifest to compare with a published release, and Intel's
+collateral as it stood then, since Intel serves only the current version. None of
+it is trusted for being here: the manifest must hash to what the quote names, and
+the collateral is signed by Intel. `meta.json` is a convenience: checks recompute
+everything from the bytes.
 
 ## Why it exists
 
@@ -62,7 +69,7 @@ from being reported. Holding a certificate for `router-api.0g.ai` and controllin
 where that name points is not enough: bundles are fetched only from each side's
 platform address, never from the domain. Closing this takes verifying each quote (its
 DCAP signature, then its measurements and compose hash against the published
-releases), which is what `pcverify cert` in 0g-pc-trust is for.
+releases), which is what `pcverify cert` in [0g-pc-e2ee](https://github.com/0gfoundation/0g-pc-e2ee) is for.
 
 What holds regardless:
 
