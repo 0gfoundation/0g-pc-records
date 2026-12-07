@@ -7,9 +7,10 @@
 # address (never from the gateway domain, where a holder of a mis-issued
 # certificate could serve one of their own), commits any new one to the
 # `evidence` branch together with its app-compose.json, Intel's DCAP
-# collateral and a Sigstore timestamp over its quote, then lists every certificate CT knows for the domain and
-# fails on any it cannot explain. Certificates explained by hand, including those
-# issued before archiving began, are in ct/<domain>.json.
+# collateral and a Sigstore timestamp over its quote, then lists every
+# certificate CT knows for the domain and fails on any it cannot explain.
+# Certificates explained by hand, including those issued before archiving
+# began, are in ct/<domain>.json.
 #
 # Bundles go to the `evidence` branch, not main: main takes changes only through
 # pull requests, and the bot writes without review.
@@ -42,18 +43,21 @@ on:
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: c085e61d798fe77c7f82da95d44bdbb492ad1af8
+  MONITOR_REF: b9dbb5bfd27e10eff226e197162c2a9baab414e9
   EVIDENCE_BRANCH: evidence
-  # cosign from github.com/sigstore/cosign, which obtains the quote timestamps.
-  # The callers grant id-token: write for it: signing is keyless, and the
-  # certificate names the calling workflow.
+  # cosign, which obtains the quote timestamps: the release binary from
+  # github.com/sigstore/cosign, pinned by SHA-256. To change it, verify the new
+  # binary's signature before taking its hash:
+  #   cosign verify-blob --bundle cosign-linux-amd64.sigstore.json \
+  #     --certificate-identity keyless@projectsigstore.iam.gserviceaccount.com \
+  #     --certificate-oidc-issuer https://accounts.google.com cosign-linux-amd64
   COSIGN_VERSION: v3.1.4
+  COSIGN_SHA256: 424e2c97d0b45fd7a6b608a87f090f35633f4c23ece5f092d48bba11aaf4bbfa # cosign-linux-amd64
 
 jobs:
   archive:
     runs-on: ubuntu-latest
-    # Under the 15-minute schedule, so runs do not queue up behind each other.
-    timeout-minutes: 12
+    timeout-minutes: 10
     # Every environment commits to the one evidence branch; one run at a time.
     concurrency:
       group: evidence-branch
@@ -70,19 +74,18 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
         with:
-          # cosign needs Go 1.27; the monitor builds with it too.
-          go-version: "1.27"
-          # The module and build caches, keyed on this file, which
-          # pins both tools: cosign is compiled when a version changes, not on every
-          # run.
-          cache: true
-          cache-dependency-path: .github/workflows/_archive.yml
+          go-version: "1.24"
+          cache: false
 
       - name: Install pctrust-monitor
         run: go install "github.com/0gfoundation/0g-pc-trust/monitor/cmd/pctrust-monitor@${MONITOR_REF}"
 
       - name: Install cosign
-        run: go install "github.com/sigstore/cosign/v3/cmd/cosign@${COSIGN_VERSION}"
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/cosign" \
+            "https://github.com/sigstore/cosign/releases/download/${COSIGN_VERSION}/cosign-linux-amd64"
+          echo "${COSIGN_SHA256}  $RUNNER_TEMP/cosign" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/cosign"
 
       - name: Check out the evidence branch
         run: |
@@ -96,7 +99,7 @@ jobs:
       - name: Archive evidence bundles
         run: |
           pctrust-monitor archive -domain "$DOMAIN" -out store -dstack-zone "$DSTACK_ZONE" \
-            -cosign "$(go env GOPATH)/bin/cosign"
+            -cosign "$RUNNER_TEMP/cosign"
 
       - name: Commit new bundles
         if: always()
