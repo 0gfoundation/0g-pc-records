@@ -88,6 +88,7 @@ jobs:
           chmod +x "$RUNNER_TEMP/cosign"
 
       - name: Check out the evidence branch
+        id: evidence
         run: |
           if git ls-remote --exit-code --heads origin "$EVIDENCE_BRANCH" >/dev/null; then
             git fetch --depth=1 origin "$EVIDENCE_BRANCH"
@@ -118,7 +119,10 @@ jobs:
             push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
 
       - name: Check Certificate Transparency
-        if: always() && inputs.check-ct
+        # Only against an evidence branch that was checked out: with no archive on
+        # disk every bundled certificate reads as unexplained, a false alert on top
+        # of the step that already failed (staging, 2026-12-08, cosign install).
+        if: always() && inputs.check-ct && steps.evidence.outcome == 'success'
         env:
           CERTSPOTTER_API_TOKEN: ${{ secrets.CERTSPOTTER_API_TOKEN }}
         run: pctrust-monitor ctcheck -domain "$DOMAIN" -archive store -known "ct/$DOMAIN.json"
