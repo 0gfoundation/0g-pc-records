@@ -4,7 +4,8 @@
 # against them and ct/router-api.0g.ai.json (frozen again on 2026-12-10, before
 # the check was switched on). A red run means either step failed: no side
 # reachable, a bundle that fails its checks, a second bundle for a certificate,
-# or a certificate for the domain that is none of bundled, listed or wildcard.
+# a certificate for the domain that is none of bundled, listed or wildcard, or
+# one whose bundles pcverify does not verify.
 name: mainnet
 
 on:
