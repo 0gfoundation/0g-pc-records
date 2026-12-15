@@ -32,6 +32,21 @@
       "timestamps": [
         "20261207T133919Z.sigstore.json"
       ]
+    },
+    {
+      "cert_sha256": "85b58a524189cf6964751e25c954cb1e3b5c2e289842c2785160c820e2999659",
+      "quote_sha256": "6f086726cabf150c1715dd4877046bd0151da8d40fec254c956e9d8af71c96fe",
+      "spki_sha256": "142e7c1a961445db0fd3525d5d784282845ab69be6dda71e8bb35d23a088e42b",
+      "not_before": "2026-12-15T04:56:23Z",
+      "not_after": "2027-03-15T04:56:22Z",
+      "first_seen": "2026-12-15T05:55:03.450840047Z",
+      "compose_hash": "81497faf65bf0b365a91a66117cb0af06ce4a2e33a4820cf2f7ac431c5719b2c",
+      "collateral": [
+        "20261215T055503Z.json"
+      ],
+      "timestamps": [
+        "20261215T055503Z.sigstore.json"
+      ]
     }
   ],
   "app_compose": [
