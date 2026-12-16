@@ -81,7 +81,13 @@ checked against Certificate Transparency itself, which anyone can read.
   and everything in `meta.json` and `index.json` except `first_seen` and the
   source is derived from `cert.der`. Each run reloads the history and fails if a
   record does not match its own bytes; such a record keeps its last listing in
-  `index.json`, marked with a `problem`, until it is repaired.
+  `index.json`, marked with a `problem`, until it is repaired. Only what a DER
+  fixes whoever reads it is checked strictly (`cert_sha256`, `tbs_sha256`,
+  `precert`, `spki_sha256`, `serial`, the validity): `issuer` and `dns_names` are
+  renderings a later Go release may produce differently, so a difference there
+  only warns, and a `cert.der` a later release cannot parse is listed as its
+  `meta.json` says, with a warning. A Go upgrade does not fail records already
+  filed.
 - **That a record is genuine is checked against CT, not here.** A certificate is
   filed only when its SHA-256 is the one Cert Spotter lists it under, but the
   monitor checks no CA signature and no log inclusion, so a record added to the
