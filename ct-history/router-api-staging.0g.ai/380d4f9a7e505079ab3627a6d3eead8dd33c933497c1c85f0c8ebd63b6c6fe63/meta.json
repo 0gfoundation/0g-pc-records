@@ -1,0 +1,18 @@
+{
+  "first_seen": "2026-12-16T14:39:51.353072436Z",
+  "source": "certspotter issuance 18655341154",
+  "summary": {
+    "cert_sha256": "380d4f9a7e505079ab3627a6d3eead8dd33c933497c1c85f0c8ebd63b6c6fe63",
+    "tbs_sha256": "f2989ba9b1c2f9a000ed5a3352f7c43a5459e5c8ff04a922278aaa9502c3bace",
+    "precert": true,
+    "spki_sha256": "41109dfa7235b39b6b6471c4c2b84fb4e1561ac537f57617b779fa634c2dd190",
+    "serial": "12ceb1c42b248773032a54f83242a70",
+    "issuer": "CN=Aliyun RSA TLS DV G1,O=Aliyun Computing Co\\, Ltd.,C=CN",
+    "dns_names": [
+      "*.0g.ai",
+      "0g.ai"
+    ],
+    "not_before": "2026-11-27T00:00:00Z",
+    "not_after": "2027-06-13T23:59:59Z"
+  }
+}

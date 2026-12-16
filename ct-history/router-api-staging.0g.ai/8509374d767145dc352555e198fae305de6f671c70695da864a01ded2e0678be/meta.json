@@ -1,0 +1,18 @@
+{
+  "first_seen": "2026-12-16T14:39:51.353072436Z",
+  "source": "certspotter issuance 19054546304",
+  "summary": {
+    "cert_sha256": "8509374d767145dc352555e198fae305de6f671c70695da864a01ded2e0678be",
+    "tbs_sha256": "3f86feb4715cfa721b0c87166b266c8e04751a3c7598194dd5103f8fe2517280",
+    "precert": true,
+    "spki_sha256": "f8040074c6346c724512d05d79390fe67b77b99a52fc5058b1a2d7d5ba30411c",
+    "serial": "4334160c518ee32217d36935bc4967d4",
+    "issuer": "CN=Amazon RSA 2048 S25,O=Amazon,C=US",
+    "dns_names": [
+      "*.0g.ai",
+      "0g.ai"
+    ],
+    "not_before": "2026-12-16T13:03:45Z",
+    "not_after": "2027-07-02T14:03:45Z"
+  }
+}

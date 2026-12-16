@@ -1,0 +1,633 @@
+{
+  "version": 1,
+  "domain": "router-api-staging.0g.ai",
+  "records": [
+    {
+      "cert_sha256": "bc2a72b71e00161508201ea00b4e846ed39177c0626319485123f88d6a73eb07",
+      "tbs_sha256": "3fe39bedf022e2038ef806e45d0148047ac2324c93942cdefeea4ed7b0cd68a1",
+      "precert": true,
+      "spki_sha256": "ba798639c7616f1f41f160e28fdabb7c893a1a629e5133d10edf70fcbf954343",
+      "serial": "58044eeda719b654317b8b126a37ac6",
+      "issuer": "CN=Amazon RSA 2048 M04,O=Amazon,C=US",
+      "dns_names": [
+        "0g.ai",
+        "*.0g.ai"
+      ],
+      "not_before": "2025-12-27T00:00:00Z",
+      "not_after": "2027-01-25T23:59:59Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "76b667797ca37c190302a7a1bb48596b043f479b1b1c1dea8bdd37f56a87634d",
+      "tbs_sha256": "37bd00482d107e7153d9dfbc10a66c381d558eda2643ceda49312364a196ab3f",
+      "precert": true,
+      "spki_sha256": "35806b8b2da0df685fe59d99f28d3ce5d152d71c210224f46a6da9de4b6e4aaa",
+      "serial": "c2a8c45574f1999b6fd1e23b2677478",
+      "issuer": "CN=Amazon RSA 2048 M01,O=Amazon,C=US",
+      "dns_names": [
+        "*.0g.ai",
+        "0g.ai"
+      ],
+      "not_before": "2026-01-15T00:00:00Z",
+      "not_after": "2027-02-13T23:59:59Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "581c0d9d91587bc29b07670b144c69c9a023fed51dbe79af42e0f6c1cc90670e",
+      "tbs_sha256": "dde613990486b6d1ae63291753c8ae2a314c7a2dc046fd857ab20bcb60495039",
+      "precert": true,
+      "spki_sha256": "81dbb247232b377f3881c260c4cf8f1c7810ed3ad31b867dd3d9fc2f2b764d7b",
+      "serial": "f136948751c627e32cc78be7afb22ef",
+      "issuer": "CN=Amazon RSA 2048 M01,O=Amazon,C=US",
+      "dns_names": [
+        "0g.ai",
+        "*.0g.ai"
+      ],
+      "not_before": "2026-06-14T00:00:00Z",
+      "not_after": "2026-12-28T23:59:59Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "5347d5e2c09e2ae8c6058e2ccb787537ae4915d238f6b75ef2eddb9b5b2defbb",
+      "tbs_sha256": "159d198ee207582eccfa17f37e8ffb88e88507985f939e9c4a5630fc491be45f",
+      "precert": true,
+      "spki_sha256": "0c0d9900c3dde7646dd51792c1a972db429b303d970ac644ff727a54bf9c171e",
+      "serial": "f5e6567da5e8ea3266f11ad28bccb25",
+      "issuer": "CN=Amazon RSA 2048 M01,O=Amazon,C=US",
+      "dns_names": [
+        "0g.ai",
+        "*.0g.ai"
+      ],
+      "not_before": "2026-09-18T00:00:00Z",
+      "not_after": "2027-04-03T23:59:59Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "26e1cadd5bebdc0c2092a507f54c5edb41fd1487a3771c36f8649a04bf83af42",
+      "tbs_sha256": "1868a3849a754ee6655ab389365a469a6e717391c7a9ef762c725f19486a56f8",
+      "precert": false,
+      "spki_sha256": "22703881199e8791a23d83ac9d871529733a8afd72c09fdb4e867c676f5c8808",
+      "serial": "5dff2dcd1a1ff8ee88bf697dbc98748f318",
+      "issuer": "CN=YE2,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-09-22T05:22:50Z",
+      "not_after": "2026-12-21T05:22:49Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "95baed0dfec42d519382d16061f96e4767efc6daacb9db6ed6e685a9cdf2e250",
+      "tbs_sha256": "46dec1d973eeea3f9fd1621e4c564b360bb2ff20c97561ebf56bcf2583db3919",
+      "precert": false,
+      "spki_sha256": "eeaf06b2eb1d4d966792d454055a3d2bd88308efd6a28bef48e0c79a2092372e",
+      "serial": "582409bdf68ffbc03a93ad56fe613bcef16",
+      "issuer": "CN=YE2,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-09-28T08:25:29Z",
+      "not_after": "2026-12-27T08:25:28Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "df1d0f40afb855b5dbea69074d724788697927a26a14e48b2a72dfe50a760472",
+      "tbs_sha256": "7c74d089d87cc2d0ca11566b29e24c01ce06e81fbb47aa01218630f94c4c9034",
+      "precert": false,
+      "spki_sha256": "6be291094a71a6320f0bc589838fd813dace448ec023d1f4bff8780fc14b8ae9",
+      "serial": "60a84ce34a0ac17fc1f8c1bfaa5bab8b3d7",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-09-29T10:38:07Z",
+      "not_after": "2026-12-28T10:38:06Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "6eef5076c5290a8247b9fc1cb0509100c303e4fb947d0aae61b5d416ecd2519d",
+      "tbs_sha256": "f5727d779a709bc07d7142eace83be77fee5f6e885dd76c881329487bb228c27",
+      "precert": true,
+      "spki_sha256": "b0fb86f88f15ff85ea0b3673037b2ad3e17a9c189567d70164479bbe3df1a6f8",
+      "serial": "9dfc3258a37b12d70e1b4504a554c0e7",
+      "issuer": "CN=WR1,O=Google Trust Services,C=US",
+      "dns_names": [
+        "0g.ai",
+        "*.0g.ai"
+      ],
+      "not_before": "2026-10-03T03:29:25Z",
+      "not_after": "2027-01-01T04:27:50Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "78a496c7cd084336a8033d0fd3127c64dfb0b6a95d276d092b5ad4167c653f4e",
+      "tbs_sha256": "937cdf6edfe523f4c64867c4925456c694a6546707de635993e8c997b628be81",
+      "precert": false,
+      "spki_sha256": "edfc6adc446d52ef57b5745618d8c64c1b377edeb96b4065becd8de99045b3c1",
+      "serial": "f241a780cb775d5613f9d3680562b777",
+      "issuer": "CN=WE1,O=Google Trust Services,C=US",
+      "dns_names": [
+        "0g.ai",
+        "*.0g.ai"
+      ],
+      "not_before": "2026-10-03T03:29:34Z",
+      "not_after": "2027-01-01T04:29:31Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "318af677379d0ffc713af7d5f304a10250a5e95eee7d7e94dc0167d7af98b467",
+      "tbs_sha256": "979ebac420e08f5aee00e445900adb9a582048d727be94a50e6187a6366c9521",
+      "precert": false,
+      "spki_sha256": "2d786127211ffb30f89f96083de7e84c3cfa7f6e8d605eb45b21fdb76b7b0c30",
+      "serial": "613a9a0951646739e2cd99eded2cd5c9d13",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-10-08T12:53:09Z",
+      "not_after": "2027-01-06T12:53:08Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "810e2fb92b2889f19977cb9d0af79c578a02d26b37394696519543f46df13eec",
+      "tbs_sha256": "11ea6601f75f8c707ecbbcb3a2f4ee291ed3e71ae2bcaf44276abc8e6a721cf3",
+      "precert": false,
+      "spki_sha256": "a40496e2b06cce8ccaca128cfaf71849a420e3655e58b40ab6b3b1413fd1a7c0",
+      "serial": "6ed5e6e2679bf8bbbcd14c50d4ba8e373e5",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-10-19T06:35:52Z",
+      "not_after": "2027-01-17T06:35:51Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "a8b3a44a644314179bff0b5ca484c3f3cb3359b569372d044c95330870e6e05b",
+      "tbs_sha256": "d406362282e4330b472d48efce0e26339b400b1a39d7f14bda9ea8d65e0eecbe",
+      "precert": false,
+      "spki_sha256": "d80c2c166515ef585e439935907005784f67964fa6131d19610bf866e97eae16",
+      "serial": "521c9c9466797bc48397c084d669d6b0e03",
+      "issuer": "CN=YE2,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-10-19T08:14:19Z",
+      "not_after": "2027-01-17T08:14:18Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "037093da43f07b5bf460dda64064a3ffafe12b26cb5389ce92527519f59d77d7",
+      "tbs_sha256": "cb8f1aa4ae07cb25d4040d37dd29ce3454208dae2e2571c880ef0bae439e06ad",
+      "precert": false,
+      "spki_sha256": "00ad26e96e4645dd494e987188457fdede61303c5131e3395e5ed97b84a95837",
+      "serial": "51b5c5a731e5b83c92475bec264931dd88f",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-10-21T05:28:31Z",
+      "not_after": "2027-01-19T05:28:30Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "fc9ffea5e00740191d541fbf5f01802f48d4c56a40f01e73312bc5db1ada0adc",
+      "tbs_sha256": "aec45f6cf36ea84cff9ac6ce666f6d722ee1d888341033ea9a577b2bbc76ad74",
+      "precert": false,
+      "spki_sha256": "060f1aac58e5ca72511456eee524d17a4a8cce1c14d5da8a3891cd6b99fd2ffa",
+      "serial": "5d35a0fc01537bdb5179ae4b9c3cda30f8b",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-10-28T16:19:59Z",
+      "not_after": "2027-01-26T16:19:58Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "5ea99809c4a51384b87d5712e7fb891d3154ada6c7e6a9ebc192646c8c751b99",
+      "tbs_sha256": "9464859dbcc1a7cf6ef399b12d7c38f8aa171da14d4741b4a54f77ea27fcaa4e",
+      "precert": true,
+      "spki_sha256": "6bb59348bbe0df0bbd83751cc25462b9e2febcc896e38e976d9832bb3fa62602",
+      "serial": "a72f9f59dcc8833313bd10c127ce5cdf",
+      "issuer": "CN=WR1,O=Google Trust Services,C=US",
+      "dns_names": [
+        "0g.ai",
+        "*.0g.ai"
+      ],
+      "not_before": "2026-11-02T00:39:09Z",
+      "not_after": "2027-01-31T01:37:50Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "30d582638c62ac5528a048746025349614fb577900d72e44b2fd3b55a239d6b5",
+      "tbs_sha256": "21658e9d8b8308b1094594ffc8ca5a25b2100e1c55082ab6d2c675b0182772e5",
+      "precert": true,
+      "spki_sha256": "1649c924e5b675e37b501cba0bf92e6850f7751a5b096537a11308f6192ca2e6",
+      "serial": "8c035911e3f3a0b40e3ab25307ac0636",
+      "issuer": "CN=WE1,O=Google Trust Services,C=US",
+      "dns_names": [
+        "0g.ai",
+        "*.0g.ai"
+      ],
+      "not_before": "2026-11-02T00:39:20Z",
+      "not_after": "2027-01-31T01:39:15Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "fe44ac454380ff65f4ae1344405d03622ffba54a7743073724a5347caa4a3642",
+      "tbs_sha256": "31360ee74f1859e56dcd543e34f40fa93a605d958935e945c7a76ea352c0d04b",
+      "precert": false,
+      "spki_sha256": "03f2f4d73c0025251c94630cd6242875bb87ea8512ce7988eaff1d6d4b8f65e8",
+      "serial": "699869a3e1926f93adea572e6145da81f5b",
+      "issuer": "CN=YR2,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "*.0g.ai",
+        "0g.ai"
+      ],
+      "not_before": "2026-11-04T21:44:30Z",
+      "not_after": "2027-02-02T21:44:29Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "29af993a00848aa573ca9cefd60742bb34ea9033869e14b28bf3efd8c0975b53",
+      "tbs_sha256": "107217ca2540c3b8276ce8c6c1b0bb585f9f2be63ced3639fd99f95bd2228ee5",
+      "precert": false,
+      "spki_sha256": "74a52d8c9e36de36647af38d8038647868ba3192e47b6f3a02f8b344f2dec8d5",
+      "serial": "663f7b6542f009b3e55f297e79a17b2d002",
+      "issuer": "CN=YE2,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "*.0g.ai",
+        "0g.ai"
+      ],
+      "not_before": "2026-11-04T23:15:21Z",
+      "not_after": "2027-02-02T23:15:20Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "4b0e1a88531e7a71550a1093ac5456656c50dc7fd62e50a3c615f0d9d66263ee",
+      "tbs_sha256": "3e9702e083af65786324d4919972f97dbcbd8a944b86548e9f09f8087576d12d",
+      "precert": false,
+      "spki_sha256": "a4d1dd0eb9f25fd5bb47c5eaeb6a39ef9691c31acbcc606ace686799df734bab",
+      "serial": "6ed7a4af5fcf63168dc3164d6d09ee81c45",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-11-05T07:31:13Z",
+      "not_after": "2027-02-03T07:31:12Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "44a5be2ccb42fcc5a3015e66eb0e1e1cf6fa0cd53961bf93e8dd89ad2e238553",
+      "tbs_sha256": "33f32ed186902d66d710c7f7e205a3c7fe4ce2c3def95cd04fc030da61082520",
+      "precert": false,
+      "spki_sha256": "7605c2fdea0e5f8a3702f177f1ab7f03421cc716910afdfb5b259adfb0c4525b",
+      "serial": "62639577a26026d0d12c3a8f25a2a16eef9",
+      "issuer": "CN=YE2,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-11-11T04:47:38Z",
+      "not_after": "2027-02-09T04:47:37Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "e5e52733058982a27ac3a17803a67d85d637d5384e5beddfe95928dd94f9b244",
+      "tbs_sha256": "4a1c8d50f6654ca10ceba02e883fed9e320c0a229a26d16210a6dd667ff1f615",
+      "precert": false,
+      "spki_sha256": "f8356595d7f503fc0148b0c8c892b0e8ee6023b913d473c7ee774f966b18d000",
+      "serial": "576d48bd440a4bce06c63fadefd23c6eb14",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-11-12T05:13:26Z",
+      "not_after": "2027-02-10T05:13:25Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "4946005c3be48ce2d7158fca4ada6182aae2fa911b179a7aed2b00ba13c67611",
+      "tbs_sha256": "5a0166fc175d275cf3305d02cb4845def38b76f06e1de7441e55b1c7c59b8a79",
+      "precert": true,
+      "spki_sha256": "022859c5dfb34e6ecf99c54df91b9a1919673c39cebcc63421d99b87302b4894",
+      "serial": "41220eb75c7ff19e7129919f93352724",
+      "issuer": "CN=Amazon RSA 2048 S21,O=Amazon,C=US",
+      "dns_names": [
+        "0g.ai",
+        "*.0g.ai"
+      ],
+      "not_before": "2026-11-13T23:20:54Z",
+      "not_after": "2027-05-31T00:20:54Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "d9ad2e9a0967b67dec36444ed06979b6a4cbe329948d15ea603fb06ab97e27e6",
+      "tbs_sha256": "014e93fff7631ac5b1c8addb065b4d4cb86f43e3d2e93d856c1bb042272d352a",
+      "precert": false,
+      "spki_sha256": "b838dea5a227d2ef07625020c09be4ace080738d226ed07dd37acf0f5e830bfd",
+      "serial": "648fcac8de7ca403f167ed0558516274bf8",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-11-18T07:20:35Z",
+      "not_after": "2027-02-16T07:20:34Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "9e25902c99533a1846a55ca84ee35d802c1570ea38c2a2ff16b77da00238be7e",
+      "tbs_sha256": "18914b23d8f24234e1a049bf49d50599c9c18579ecbec2b94faefe5f261579d7",
+      "precert": false,
+      "spki_sha256": "ab00bc3708049571631530f76f734f45c429667fb5e7f2e1aff6cd073a47625c",
+      "serial": "52f710cb7bd33ff592cf9e1c14ab6a526fa",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-11-19T05:29:12Z",
+      "not_after": "2027-02-17T05:29:11Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "305c419506838d27a45204bfbc8e10d47db44361de5dfabdbe8dee03fc91737f",
+      "tbs_sha256": "c9a4356a3f3637de7849cbf3d34e50d763ebed83f65351d899959b405ead2594",
+      "precert": false,
+      "spki_sha256": "a5bb1b4d4311f526700e41b771f961fe939fc7caecb3ece3a8b7a6924d3b7c50",
+      "serial": "6081fe00c124f53b3a6691d364374af306b",
+      "issuer": "CN=YE2,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-11-20T05:45:06Z",
+      "not_after": "2027-02-18T05:45:05Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "6efd0b003d4821769ffdec1be375713a9e28765de157fa31fbb44d369ca9c8b0",
+      "tbs_sha256": "c5baac3c01f77a3a0b23f55f9c649d576c03112344439eeba8cda0017a7045f5",
+      "precert": false,
+      "spki_sha256": "a8619f6f6f57ea02f37613a8e8740ca557ee4932a54e20c9172ef5dfb5917c74",
+      "serial": "57fe8c1c353094c8ad93d196e59c2027a70",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-11-20T09:04:03Z",
+      "not_after": "2027-02-18T09:04:02Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "b8c1dade902da20caadafd3edcac83f3c550d0caad314abc9c493d91c07bd324",
+      "tbs_sha256": "3184fc9120c80ed5993d83ccd8116336eba5c4ef0e53f16f6bd4795f5a222002",
+      "precert": false,
+      "spki_sha256": "74a7f7a7482f66cb0f0eb0317c65e17c057a7d144fbbf58809cb9369f0551433",
+      "serial": "65fd48d6565cc7f7395c10e1b66d061afe2",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-11-22T04:37:25Z",
+      "not_after": "2027-02-20T04:37:24Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "1455ecaf4d351939e131e689af4cdb1138f8b4e901ab33fd33a477e5e815980c",
+      "tbs_sha256": "875593064f3b81332c1fcb507f1536866f052f93522fad9133c3ca00c1f71568",
+      "precert": false,
+      "spki_sha256": "66d8b880975f81a49e0cf4e8e11f85b2e619aacab9320fdfb2f6a7aa217906c6",
+      "serial": "5765d2ac0f9faa71a8652f6a038ed94095f",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-11-22T05:02:08Z",
+      "not_after": "2027-02-20T05:02:07Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "380d4f9a7e505079ab3627a6d3eead8dd33c933497c1c85f0c8ebd63b6c6fe63",
+      "tbs_sha256": "f2989ba9b1c2f9a000ed5a3352f7c43a5459e5c8ff04a922278aaa9502c3bace",
+      "precert": true,
+      "spki_sha256": "41109dfa7235b39b6b6471c4c2b84fb4e1561ac537f57617b779fa634c2dd190",
+      "serial": "12ceb1c42b248773032a54f83242a70",
+      "issuer": "CN=Aliyun RSA TLS DV G1,O=Aliyun Computing Co\\, Ltd.,C=CN",
+      "dns_names": [
+        "*.0g.ai",
+        "0g.ai"
+      ],
+      "not_before": "2026-11-27T00:00:00Z",
+      "not_after": "2027-06-13T23:59:59Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "ca7c5b47351f17771705ca1e687b5475c14330449fb02e45eed1a5caf1420759",
+      "tbs_sha256": "c37db3dbb6ea00c4a977fe08f56bbcbdba2e2b7d8d249bb7ab7000263df30842",
+      "precert": false,
+      "spki_sha256": "9bbd578487367418f6791f6e24e2ed30a0cb92fc1d252334ab66cb6f2cf85284",
+      "serial": "5357652116837eef90f592303541b04e6d6",
+      "issuer": "CN=YE2,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-11-30T05:31:44Z",
+      "not_after": "2027-02-28T05:31:43Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "e129f3d41625f2b9fccf571ca94d532309a7f9c83718c864deadfa8c7042fcfd",
+      "tbs_sha256": "03646d476ed7d808eb5d69c2f909997a158c85ba534af9a4ccef4738bea23423",
+      "precert": false,
+      "spki_sha256": "a282c2ebc5e4b55ee2e70ec61a0c823dd43e4e6bdedbd1ffbd07989201150fdc",
+      "serial": "5684f2cbeddbb70df6d225573ae6a18f9b8",
+      "issuer": "CN=YE2,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-12-01T01:51:27Z",
+      "not_after": "2027-03-01T01:51:26Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "57f69dadbf37fc4ffd25654b70e4e09c2efd3fb6c693f391ed056be3570a8da8",
+      "tbs_sha256": "5a985a514524ec9959b2a7c6971533f63a1662092cefdd536ff4227a1b011754",
+      "precert": true,
+      "spki_sha256": "cbb76f07bbeda8b3f7d58f310fc37be8f064edb7207e22376f53c70fa500d458",
+      "serial": "893d0a886737b63d13036d8e9c700def",
+      "issuer": "CN=WR1,O=Google Trust Services,C=US",
+      "dns_names": [
+        "0g.ai",
+        "*.0g.ai"
+      ],
+      "not_before": "2026-12-01T04:42:09Z",
+      "not_after": "2027-03-01T05:18:53Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "4272a367cb9943dc822728e42bf66584d67b87b4a99b554814ff7db9fc2302d4",
+      "tbs_sha256": "1ee3d6e605314f3ea0b1f24b86aa482198137be9baf17dceaca318f3b293597a",
+      "precert": false,
+      "spki_sha256": "a3960dd745d999212de68e05c6c58f524758aabe3bcdb9a9be4797993a2f821b",
+      "serial": "37bf53360e4934871355dfb711b4bbd8",
+      "issuer": "CN=WE1,O=Google Trust Services,C=US",
+      "dns_names": [
+        "0g.ai",
+        "*.0g.ai"
+      ],
+      "not_before": "2026-12-01T05:46:39Z",
+      "not_after": "2027-03-01T06:13:11Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "05bd9f458eff6f6df0de3e5e0cf1c2a5bb84e688652a70809cbbdcd14c95c0ce",
+      "tbs_sha256": "05edcb731575496a8f4c52195594669b7272f52cb916acc7d8c58bbf1212c5a1",
+      "precert": false,
+      "spki_sha256": "3c4cad249e775f2d28fc83e94e7796d4fe94d096cd4b301c1650f59c5c0b8915",
+      "serial": "5df0dd89f34067f29664baf43e0c347a333",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-12-03T08:54:25Z",
+      "not_after": "2027-03-03T08:54:24Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "85b58a524189cf6964751e25c954cb1e3b5c2e289842c2785160c820e2999659",
+      "tbs_sha256": "08c1fd71cad1d3d4fc430fd1e13b35229fb5c1af1b6b6ac299a57cdf35fa1afc",
+      "precert": false,
+      "spki_sha256": "142e7c1a961445db0fd3525d5d784282845ab69be6dda71e8bb35d23a088e42b",
+      "serial": "641aa9836adfe17128b69fd5193213383a7",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-12-15T04:56:23Z",
+      "not_after": "2027-03-15T04:56:22Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "8509374d767145dc352555e198fae305de6f671c70695da864a01ded2e0678be",
+      "tbs_sha256": "3f86feb4715cfa721b0c87166b266c8e04751a3c7598194dd5103f8fe2517280",
+      "precert": true,
+      "spki_sha256": "f8040074c6346c724512d05d79390fe67b77b99a52fc5058b1a2d7d5ba30411c",
+      "serial": "4334160c518ee32217d36935bc4967d4",
+      "issuer": "CN=Amazon RSA 2048 S25,O=Amazon,C=US",
+      "dns_names": [
+        "*.0g.ai",
+        "0g.ai"
+      ],
+      "not_before": "2026-12-16T13:03:45Z",
+      "not_after": "2027-07-02T14:03:45Z",
+      "first_seen": "2026-12-16T14:39:51.353072436Z",
+      "timestamps": [
+        "20261216T143951Z.sigstore.json"
+      ]
+    }
+  ]
+}

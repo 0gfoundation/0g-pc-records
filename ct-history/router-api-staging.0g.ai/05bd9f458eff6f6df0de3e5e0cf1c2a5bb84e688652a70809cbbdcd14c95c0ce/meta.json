@@ -1,0 +1,17 @@
+{
+  "first_seen": "2026-12-16T14:39:51.353072436Z",
+  "source": "certspotter issuance 18786019039",
+  "summary": {
+    "cert_sha256": "05bd9f458eff6f6df0de3e5e0cf1c2a5bb84e688652a70809cbbdcd14c95c0ce",
+    "tbs_sha256": "05edcb731575496a8f4c52195594669b7272f52cb916acc7d8c58bbf1212c5a1",
+    "precert": false,
+    "spki_sha256": "3c4cad249e775f2d28fc83e94e7796d4fe94d096cd4b301c1650f59c5c0b8915",
+    "serial": "5df0dd89f34067f29664baf43e0c347a333",
+    "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+    "dns_names": [
+      "router-api-staging.0g.ai"
+    ],
+    "not_before": "2026-12-03T08:54:25Z",
+    "not_after": "2027-03-03T08:54:24Z"
+  }
+}
