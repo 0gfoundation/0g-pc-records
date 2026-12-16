@@ -74,20 +74,25 @@ expired by then are not. A wildcard certificate covering the domain is filed und
 it too. A certificate and its precertificate are
 two records with the same `tbs_sha256`.
 
-What this asks a reader to trust is only that nothing is missing, and that can be
-checked without us:
+None of it has to be taken on trust: both what is here and what is not are
+checked against Certificate Transparency itself, which anyone can read.
 
-- **A record cannot be made up.** `cert.der` is what a CA signed, its directory is
-  its SHA-256, and everything in `meta.json` and `index.json` except `first_seen`
-  and the source is derived from it. Each run reloads the history and fails if a
+- **A record matches its own bytes.** Its directory is the SHA-256 of `cert.der`,
+  and everything in `meta.json` and `index.json` except `first_seen` and the
+  source is derived from `cert.der`. Each run reloads the history and fails if a
   record does not match its own bytes.
+- **That a record is genuine is checked against CT, not here.** A certificate is
+  filed only when its SHA-256 is the one Cert Spotter lists it under, but the
+  monitor checks no CA signature and no log inclusion, so a record added to the
+  branch by hand would still load. Look the directory name up in CT, for example at
+  `https://crt.sh/?sha256=<cert_sha256>`: a record CT does not hold would be made
+  up, and would stay visible.
+- **So is completeness**, for example at [crt.sh](https://crt.sh/?q=router-api.0g.ai)
+  or in the logs directly. A certificate the logs hold for the domain and this
+  history lacks would be our omission, and would stay visible.
 - **A record removed later is detectable.** Each `meta.json` is timestamped by the
   workflow that filed it, and the entry in Sigstore's transparency log stays after
   the file is gone.
-- **Completeness is checked against Certificate Transparency itself**, for example
-  at [crt.sh](https://crt.sh/?q=router-api.0g.ai) or in the logs directly. A
-  certificate the logs hold for the domain and this history lacks would be our
-  omission, and would stay visible.
 
 ## Why it exists
 
