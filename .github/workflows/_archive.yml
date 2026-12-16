@@ -10,7 +10,10 @@
 # collateral and a Sigstore timestamp over its quote, then lists every
 # certificate CT knows for the domain and fails on any it cannot explain.
 # Certificates explained by hand, including those issued before archiving
-# began, are in ct/<domain>.json.
+# began, are in ct/<domain>.json. Every certificate the check lists is also
+# filed, with a Sigstore timestamp, under ct-history/<domain>/ on the evidence
+# branch: Cert Spotter lists only unexpired certificates, and the history is what
+# still lists them once they have expired.
 #
 # Bundles go to the `evidence` branch, not main: main takes changes only through
 # pull requests, and the bot writes without review.
@@ -43,7 +46,7 @@ on:
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: 47466cb8c6cf05d617e7018198c8972271d9358f
+  MONITOR_REF: c266a2947a1de18708814b11bbc73839647baf5a
   EVIDENCE_BRANCH: evidence
   # cosign, which obtains the quote timestamps: the release binary from
   # github.com/sigstore/cosign, pinned by SHA-256. To change it, verify the new
@@ -123,6 +126,28 @@ jobs:
         # disk every bundled certificate reads as unexplained, a false alert on top
         # of the step that already failed (staging, 2026-12-08, cosign install).
         if: always() && inputs.check-ct && steps.evidence.outcome == 'success'
+        # Also files every certificate it lists under store/ct-history/, before
+        # anything is judged, so a run that alerts still files what it alerts about.
         env:
           CERTSPOTTER_API_TOKEN: ${{ secrets.CERTSPOTTER_API_TOKEN }}
-        run: pctrust-monitor ctcheck -domain "$DOMAIN" -archive store -known "ct/$DOMAIN.json"
+        run: |
+          pctrust-monitor ctcheck -domain "$DOMAIN" -archive store -known "ct/$DOMAIN.json" \
+            -history store -cosign "$RUNNER_TEMP/cosign"
+
+      - name: Commit the Certificate Transparency history
+        # A step of its own, after the check, so the bundles above are never held
+        # back by it, and the history is committed even when the check alerts.
+        if: always() && inputs.check-ct && steps.evidence.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d store/ct-history ] || exit 0
+          git -C store add ct-history
+          if git -C store diff --cached --quiet; then exit 0; fi
+          git -C store -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "ct-history: file new certificates for $DOMAIN"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -C store -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
