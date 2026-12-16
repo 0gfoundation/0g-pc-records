@@ -80,7 +80,8 @@ checked against Certificate Transparency itself, which anyone can read.
 - **A record matches its own bytes.** Its directory is the SHA-256 of `cert.der`,
   and everything in `meta.json` and `index.json` except `first_seen` and the
   source is derived from `cert.der`. Each run reloads the history and fails if a
-  record does not match its own bytes.
+  record does not match its own bytes; such a record keeps its last listing in
+  `index.json`, marked with a `problem`, until it is repaired.
 - **That a record is genuine is checked against CT, not here.** A certificate is
   filed only when its SHA-256 is the one Cert Spotter lists it under, but the
   monitor checks no CA signature and no log inclusion, so a record added to the
