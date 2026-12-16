@@ -46,9 +46,9 @@ on:
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: 8e3d191e7c1838251ab7ab10a7bab8c5c9192d84
+  MONITOR_REF: 0a6f6d908eb67ad6a15ef97ba65ac9587dde2c2a
   EVIDENCE_BRANCH: evidence
-  # cosign, which obtains the quote timestamps: the release binary from
+  # cosign, which obtains the quote and certificate timestamps: the release binary from
   # github.com/sigstore/cosign, pinned by SHA-256. To change it, verify the new
   # binary's signature before taking its hash:
   #   cosign verify-blob --bundle cosign-linux-amd64.sigstore.json \
