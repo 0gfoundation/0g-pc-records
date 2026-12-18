@@ -628,6 +628,23 @@
       "timestamps": [
         "20261216T144743Z.sigstore.json"
       ]
+    },
+    {
+      "cert_sha256": "f6d5fa67c9ccd017b7b5c17e5995ba659805b8dd17fb5630c30cd5fb8ca98196",
+      "tbs_sha256": "75e6fca428ff0f7219bbf65c8d15752b5cb5c018ba25cbf8e76ea293cba1eae5",
+      "precert": false,
+      "spki_sha256": "9176449839672ca95e02deb11a1d498eba57264c16ba071a22d1bf2dda71958a",
+      "serial": "6b5b3f27454623a91f762821b6eaa82ea9e",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api.0g.ai"
+      ],
+      "not_before": "2026-12-18T05:37:07Z",
+      "not_after": "2027-03-18T05:37:06Z",
+      "first_seen": "2026-12-18T06:49:10.714883026Z",
+      "timestamps": [
+        "20261218T064910Z.sigstore.json"
+      ]
     }
   ]
 }
