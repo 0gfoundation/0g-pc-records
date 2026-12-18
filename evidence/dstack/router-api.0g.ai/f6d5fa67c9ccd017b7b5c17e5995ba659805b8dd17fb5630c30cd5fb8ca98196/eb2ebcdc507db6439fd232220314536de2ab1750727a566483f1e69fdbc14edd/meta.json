@@ -1,0 +1,18 @@
+{
+  "first_seen": "2026-12-18T06:38:35.734532839Z",
+  "source": "https://ba9ca834d19a3d961d133284f4b73e38986c495d-443s.dstack-pha1-prod5.phala.network/evidences/",
+  "summary": {
+    "platform": "dstack",
+    "domain": "router-api.0g.ai",
+    "cert_sha256": "f6d5fa67c9ccd017b7b5c17e5995ba659805b8dd17fb5630c30cd5fb8ca98196",
+    "spki_sha256": "9176449839672ca95e02deb11a1d498eba57264c16ba071a22d1bf2dda71958a",
+    "manifest_sha256": "373f44eb508f1a1e6adfa4be4f79c5a2cd59adeceff8880a727a81aed4d93177",
+    "quote_sha256": "eb2ebcdc507db6439fd232220314536de2ab1750727a566483f1e69fdbc14edd",
+    "dns_names": [
+      "router-api.0g.ai"
+    ],
+    "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+    "not_before": "2026-12-18T05:37:07Z",
+    "not_after": "2027-03-18T05:37:06Z"
+  }
+}
