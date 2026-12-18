@@ -47,9 +47,25 @@
       "timestamps": [
         "20261215T055503Z.sigstore.json"
       ]
+    },
+    {
+      "cert_sha256": "87f5898d4eae4df1ec808886c2cbd708af43a15af6e30023b12676977397bcb4",
+      "quote_sha256": "414b24ad5ab1454be5fd743cdc88d0af02244e86f8441d6bf6bf9ba7b80b6583",
+      "spki_sha256": "71857c3db9a4a97bfb45880b60153bfdbb75fbb9534defeb2b2c96cb942bd3b8",
+      "not_before": "2026-12-18T04:19:04Z",
+      "not_after": "2027-03-18T04:19:03Z",
+      "first_seen": "2026-12-18T05:24:58.700615605Z",
+      "compose_hash": "7f87d6fe55624e7efc8517cd24f73f79452b2f35514f91abeccfe7778651a958",
+      "collateral": [
+        "20261218T052458Z.json"
+      ],
+      "timestamps": [
+        "20261218T052458Z.sigstore.json"
+      ]
     }
   ],
   "app_compose": [
+    "7f87d6fe55624e7efc8517cd24f73f79452b2f35514f91abeccfe7778651a958",
     "81497faf65bf0b365a91a66117cb0af06ce4a2e33a4820cf2f7ac431c5719b2c",
     "817854452dd391efd049e5871f3a6a4ea49fc330e736a8da123b1f23cc4b4bbe",
     "bb19c75e19907b84121b77e6803ceb99b42bc0acf9f4289cd5149d233412650c"
