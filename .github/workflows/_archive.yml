@@ -1,7 +1,7 @@
 # Archives one gateway domain's evidence bundles and checks Certificate
 # Transparency against the archive. Called by mainnet.yml and staging.yml, each
 # on its own schedule, so that each environment goes red on its own. A red run is
-# the alert.
+# the alert, and the notify job tells Slack about it.
 #
 # It fetches the evidence bundle from every blue/green side at its platform
 # address (never from the gateway domain, where a holder of a mis-issued
@@ -18,11 +18,16 @@
 # Bundles go to the `evidence` branch, not main: main takes changes only through
 # pull requests, and the bot writes without review.
 #
-# Quotes are not verified yet. A bundle on file is not evidence that a
-# certificate came from a CVM, and anyone who can write to the evidence branch,
-# control the zone the side records are in, or intercept the archiver's
-# connections to the platform can file one. A green run means every
-# certificate is accounted for, nothing more. See the README.
+# With `verify`, a certificate with bundles on file counts only as far as pcverify
+# (0g-pc-e2ee) verifies them: a run fails on one whose quote is not a genuine TDX quote
+# of approved code, and on one revoked because its private key was compromised. What
+# pcverify cannot finish (an unreachable RPC, say) is a warning. If pcverify cannot run
+# at all, its step is red and CT is still checked, without it.
+#
+# Without `verify`, a bundle on file is not evidence that a certificate came from a CVM:
+# anyone who can write to the evidence branch, control the zone the side records are in,
+# or intercept the archiver's connections to the platform can file one. A green run then
+# means every certificate is accounted for, nothing more. See the README.
 name: archive (shared)
 
 on:
@@ -42,11 +47,20 @@ on:
         required: false
         type: boolean
         default: true
+      verify:
+        description: verify the archived bundles with pcverify, and fail on a certificate whose bundles do not verify
+        required: false
+        type: boolean
+        default: false
 
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: 69b978bf474fb8270d5f2b72816334fe2ae74dac
+  MONITOR_REF: 5968225292f2bd3262058ed4e6849944d6c42555
+  # pcverify from github.com/0gfoundation/0g-pc-e2ee, pinned to a reviewed commit.
+  # Change it only in a pull request, and keep it equal to PCVERIFY_REF in
+  # 0g-pc-trust's web.yml, so that this check and the verification website agree.
+  PCVERIFY_REF: 150ad8a6799b089622cf082a5f0d28cb95a17fb7
   EVIDENCE_BRANCH: evidence
   # cosign, which obtains the quote and certificate timestamps: the release binary from
   # github.com/sigstore/cosign, pinned by SHA-256. To change it, verify the new
@@ -60,13 +74,13 @@ env:
 jobs:
   archive:
     runs-on: ubuntu-latest
-    # The steps' own bounds add up to about 9 minutes: installing the tools (about a
-    # minute, uncached), archive (its -timeout, 2m), the Cert Spotter query (2m)
-    # and the history (-history-timeout, 3m), then the commits. The job's bound
+    # The steps' own bounds add up to about 14 minutes: installing the tools (about a
+    # minute, uncached), archive (its -timeout, 2m), pcverify (its step's, 5m), the Cert
+    # Spotter query (2m) and the history (-history-timeout, 3m), then the commits. The job's bound
     # stays well above that sum, so a slow run ends inside a step's bound and the
     # commit steps still run; a job cut off by this bound could lose what it filed.
     # Keep the two in step when changing either.
-    timeout-minutes: 15
+    timeout-minutes: 20
     # Every environment commits to the one evidence branch; one run at a time.
     concurrency:
       group: evidence-branch
@@ -74,6 +88,8 @@ jobs:
     env:
       DOMAIN: ${{ inputs.domain }}
       DSTACK_ZONE: ${{ inputs.dstack-zone }}
+    outputs:
+      alerts: ${{ steps.alerts.outputs.alerts }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -107,9 +123,11 @@ jobs:
           fi
 
       - name: Archive evidence bundles
+        # monitor.log is for the last step, which looks for alerts in it.
         run: |
+          set -o pipefail
           pctrust-monitor archive -domain "$DOMAIN" -out store -dstack-zone "$DSTACK_ZONE" \
-            -cosign "$RUNNER_TEMP/cosign"
+            -cosign "$RUNNER_TEMP/cosign" 2>&1 | tee -a "$RUNNER_TEMP/monitor.log"
 
       - name: Commit new bundles
         if: always()
@@ -127,6 +145,40 @@ jobs:
           git -C store -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
             push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
 
+      # pcverify comes after the bundles are committed, so that nothing wrong with it
+      # keeps one from being filed.
+      - name: Check out pcverify
+        id: pcverify
+        if: always() && inputs.verify && inputs.check-ct && steps.evidence.outcome == 'success'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: 0gfoundation/0g-pc-e2ee
+          ref: ${{ env.PCVERIFY_REF }}
+          path: .pcverify
+          persist-credentials: false
+      - uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
+        if: always() && steps.pcverify.outcome == 'success'
+        with:
+          go-version-file: .pcverify/client/cmd/pcverify/go.mod
+          cache: false
+      - name: Verify archived certificates
+        # Exit 1 (a certificate failed or is revoked) and 3 (one is incomplete) are
+        # results for the next step to judge. Anything else is a broken run, and the
+        # next step goes ahead without a report.
+        # GITHUB_TOKEN raises the rate limit of the release list mainnet's stand-in reads.
+        if: always() && steps.pcverify.outcome == 'success'
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          (cd .pcverify/client/cmd/pcverify && go build -trimpath -o "$RUNNER_TEMP/pcverify" .)
+          if [ ! -d "store/evidence/dstack/$DOMAIN" ]; then echo "no bundles for $DOMAIN yet"; exit 0; fi
+          rc=0
+          "$RUNNER_TEMP/pcverify" cert -domain "$DOMAIN" -archive store -all -json > "$RUNNER_TEMP/pcverify.json" || rc=$?
+          case $rc in 0 | 1 | 3) ;; *) echo "::error::pcverify exit $rc"; exit 1 ;; esac
+          jq -r '"\(.domain): \(.status)", (.certificates[] | "  \(.cert_sha256[:16]) \(.status)")' "$RUNNER_TEMP/pcverify.json"
+          mv "$RUNNER_TEMP/pcverify.json" "$RUNNER_TEMP/verified.json"
+
       - name: Check Certificate Transparency
         # Only against an evidence branch that was checked out: with no archive on
         # disk every bundled certificate reads as unexplained, a false alert on top
@@ -137,8 +189,11 @@ jobs:
         env:
           CERTSPOTTER_API_TOKEN: ${{ secrets.CERTSPOTTER_API_TOKEN }}
         run: |
-          pctrust-monitor ctcheck -domain "$DOMAIN" -archive store -known "ct/$DOMAIN.json" \
-            -history store -cosign "$RUNNER_TEMP/cosign" -history-timeout 3m
+          set -o pipefail
+          verified=()
+          [ -f "$RUNNER_TEMP/verified.json" ] && verified=(-verified "$RUNNER_TEMP/verified.json")
+          pctrust-monitor ctcheck -domain "$DOMAIN" -archive store -known "ct/$DOMAIN.json" "${verified[@]}" \
+            -history store -cosign "$RUNNER_TEMP/cosign" -history-timeout 3m 2>&1 | tee -a "$RUNNER_TEMP/monitor.log"
 
       - name: Commit the Certificate Transparency history
         # A step of its own, after the check, so the bundles above are never held
@@ -157,3 +212,61 @@ jobs:
           echo "::add-mask::$auth"
           git -C store -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
             push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
+
+      - name: Collect the alerts
+        id: alerts
+        if: always()
+        run: |
+          [ -f "$RUNNER_TEMP/monitor.log" ] || exit 0
+          end=$(openssl rand -hex 16)
+          { echo "alerts<<$end"; grep '^ALERT: ' "$RUNNER_TEMP/monitor.log" | head -n 100 || true; echo "$end"; } >> "$GITHUB_OUTPUT"
+
+  # Tells Slack about a red run: an alert at once, a check that could not finish when it is
+  # the third failed run in a row, and each of them once a day for as long as it lasts
+  # (scripts/notify.sh). A job of its own, so that it runs when the one above was cut off.
+  notify:
+    needs: archive
+    if: always() && needs.archive.result == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # the runs before this one
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Decide what to tell
+        id: decide
+        env:
+          DOMAIN: ${{ inputs.domain }}
+          ALERTS: ${{ needs.archive.outputs.alerts }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/notify.sh message.json
+      # The cache only remembers which keys have been told. Losing it repeats a message.
+      - name: Look up whether it has been told
+        id: told
+        if: steps.decide.outputs.key != ''
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: message.json
+          key: ${{ steps.decide.outputs.key }}
+          lookup-only: true
+      - name: Tell Slack
+        id: slack
+        if: steps.decide.outputs.key != '' && steps.told.outputs.cache-hit != 'true'
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then echo "::warning::SLACK_WEBHOOK_URL is not set: nobody was told"; exit 0; fi
+          curl -fsS --retry 4 --retry-all-errors --max-time 20 -H 'Content-Type: application/json' \
+            --data @message.json "$SLACK_WEBHOOK_URL"
+          echo "sent=true" >> "$GITHUB_OUTPUT"
+      - name: Remember that it has been told
+        if: steps.slack.outputs.sent == 'true'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: message.json
+          key: ${{ steps.decide.outputs.key }}

@@ -2,9 +2,10 @@
 #
 # Every run archives the evidence bundles, then checks Certificate Transparency
 # against them and ct/router-api.0g.ai.json (frozen again on 2026-12-10, before
-# the check was switched on). A red run means either step failed: no side
-# reachable, a bundle that fails its checks, a second bundle for a certificate,
-# or a certificate for the domain that is none of bundled, listed or wildcard.
+# the check was switched on). A red run means a step failed: no side reachable, a
+# bundle that fails its checks, a second bundle for a certificate, a certificate for
+# the domain that is none of bundled, listed or wildcard, one whose bundles pcverify
+# does not verify, or one revoked because its private key was compromised.
 name: mainnet
 
 on:
@@ -15,6 +16,7 @@ on:
 permissions:
   contents: write
   id-token: write # keyless signing of the quote timestamps (_archive.yml)
+  actions: read # whether the runs before failed too (_archive.yml, notify)
 
 jobs:
   archive:
@@ -22,4 +24,5 @@ jobs:
     with:
       domain: router-api.0g.ai
       check-ct: true
+      verify: true
     secrets: inherit
