@@ -17,10 +17,10 @@ export PATH="$tmp/bin:$PATH" STUB_DIR="$tmp" GITHUB_OUTPUT="$tmp/output" DOMAIN=
   RUN_URL=https://github.com/o/r/actions/runs/100 GITHUB_REPOSITORY=o/r \
   GITHUB_WORKFLOW_REF=o/r/.github/workflows/mainnet.yml@refs/heads/main
 
-# decide <alerts> <conclusion of run 99> <of 98> ...: sets key and text, empty for no message.
+# decide <problems> <conclusion of run 99> <of 98> ...: sets key and text, empty for no message.
 decide() {
   local id=99
-  export ALERTS=$1
+  export PROBLEMS=$1
   shift
   rm -f "$tmp/message" "$tmp/asked"
   : > "$tmp/output"
@@ -64,6 +64,24 @@ decide '' failure cancelled timed_out success
 check 'a cancelled run between them does not count' '[[ $key == broken-* ]]'
 decide '' cancelled cancelled success
 check 'nor as a failure' '[ -z "$key" ]'
+
+# What pcverify cannot finish may be a forgery made so, not an outage: named, and not
+# hidden by an outage told about earlier the same day.
+decide '' failure failure
+one=$key
+c=$(printf 'ab%.0s' $(seq 32))
+f="FAIL: certificate whose bundles pcverify could not finish checking for gw.example: $c issued 2026-12-24"
+decide "$f" failure success
+check 'an unfinished certificate waits for the third run too' '[ -z "$key" ]'
+decide "$f" failure failure
+check 'then it is named' '[[ $key == broken-* && $key != "$one" && $text == *"$c"* ]]'
+two=$key
+decide 'FAIL: cert spotter: 503 (Retry-After "27")' failure failure
+check 'a failure that names no certificate is one message' '[[ $key == "$one" && $text == *"cert spotter: 503"* ]]'
+decide "$f
+$a" success
+check 'an alert beside it is told at once, with both' '[[ $key == alert-* && $key != "$two" && $text == *aaaa* && $text == *"$c"* ]]'
+
 decide '' unlisted
 check 'it is told when the runs cannot be listed' '[[ $key == broken-* ]]'
 

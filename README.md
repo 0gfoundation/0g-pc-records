@@ -125,17 +125,16 @@ a bundle on file, to be listed in `ct/router-api.0g.ai.json`, or to be a wildcar
 certificate (a [documented gap](https://github.com/0gfoundation/0g-pc-trust/blob/main/docs/trust-model.md#known-gaps)).
 A certificate that is none of these fails the run.
 
-**No bundle on file was found to be false.** [`pcverify`](https://github.com/0gfoundation/0g-pc-e2ee/tree/main/client/cmd/pcverify)
+**Every bundle the check relied on verifies.** [`pcverify`](https://github.com/0gfoundation/0g-pc-e2ee/tree/main/client/cmd/pcverify)
 checks each certificate's bundles: that the quote is signed by genuine TDX hardware, that
 it covers this certificate, and that what it measures is approved code. A certificate
-whose bundles do not verify fails the run, so filing a made-up bundle for a certificate of
-one's own does not keep it from being reported. So does a certificate its CA revoked
-because its private key was compromised.
+passes only if one of its bundles passes all of it. If they fail, or `pcverify` could not
+finish checking them, the run fails, so filing a made-up bundle for a certificate of one's
+own does not keep it from being reported. A certificate its CA revoked because its private
+key was compromised fails the run too.
 
-**It does not say that every check could be finished.** When something `pcverify` needs
-cannot be reached, the certificate is reported as incomplete, a warning (`WARN:` in the
-run's log) and not a failure. The [verification website](https://0gfoundation.github.io/0g-pc-trust/)
-shows each certificate's result.
+The [verification website](https://0gfoundation.github.io/0g-pc-trust/) shows each
+certificate's result.
 
 What holds regardless:
 
@@ -163,7 +162,10 @@ The run's log says why. `ALERT:` lines are what the check exists to find:
 
 The statuses behind the first three are explained in the
 [monitor's README](https://github.com/0gfoundation/0g-pc-trust/blob/main/monitor/README.md).
-Anything else (`FAIL:`, or a step that ended early) is a check that could not be done.
+Anything else (`FAIL:`, or a step that ended early) is a check that could not be done,
+most often because something it reads could not be reached. One of them needs a look if it
+stays: `bundles pcverify could not finish checking`. Whoever files a bundle can make it one
+that never finishes, so until it does, treat its certificate as unexplained.
 
 A red run is also told to a Slack channel, if the repository has the secret
 `SLACK_WEBHOOK_URL` (an incoming webhook): an alert at once, and a check that could not be

@@ -20,9 +20,10 @@
 #
 # With `verify`, a certificate with bundles on file counts only as far as pcverify
 # (0g-pc-e2ee) verifies them: a run fails on one whose quote is not a genuine TDX quote
-# of approved code, and on one revoked because its private key was compromised. What
-# pcverify cannot finish (an unreachable RPC, say) is a warning. If pcverify cannot run
-# at all, its step is red and CT is still checked, without it.
+# of approved code, on one revoked because its private key was compromised, and on one
+# pcverify could not finish with. That last can be an outage, or a bundle made so that it
+# never finishes. If pcverify cannot run at all, its step is red and CT is still checked,
+# without it.
 #
 # Without `verify`, a bundle on file is not evidence that a certificate came from a CVM:
 # anyone who can write to the evidence branch, control the zone the side records are in,
@@ -89,7 +90,7 @@ jobs:
       DOMAIN: ${{ inputs.domain }}
       DSTACK_ZONE: ${{ inputs.dstack-zone }}
     outputs:
-      alerts: ${{ steps.alerts.outputs.alerts }}
+      problems: ${{ steps.problems.outputs.problems }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -123,7 +124,7 @@ jobs:
           fi
 
       - name: Archive evidence bundles
-        # monitor.log is for the last step, which looks for alerts in it.
+        # monitor.log is for the last step, which looks for what went wrong in it.
         run: |
           set -o pipefail
           pctrust-monitor archive -domain "$DOMAIN" -out store -dstack-zone "$DSTACK_ZONE" \
@@ -213,13 +214,13 @@ jobs:
           git -C store -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
             push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
 
-      - name: Collect the alerts
-        id: alerts
+      - name: Collect what went wrong
+        id: problems
         if: always()
         run: |
           [ -f "$RUNNER_TEMP/monitor.log" ] || exit 0
           end=$(openssl rand -hex 16)
-          { echo "alerts<<$end"; grep '^ALERT: ' "$RUNNER_TEMP/monitor.log" | head -n 100 || true; echo "$end"; } >> "$GITHUB_OUTPUT"
+          { echo "problems<<$end"; grep -E '^(ALERT|FAIL): ' "$RUNNER_TEMP/monitor.log" | head -n 100 || true; echo "$end"; } >> "$GITHUB_OUTPUT"
 
   # Tells Slack about a red run: an alert at once, a check that could not finish when it is
   # the third failed run in a row, and each of them once a day for as long as it lasts
@@ -240,7 +241,7 @@ jobs:
         id: decide
         env:
           DOMAIN: ${{ inputs.domain }}
-          ALERTS: ${{ needs.archive.outputs.alerts }}
+          PROBLEMS: ${{ needs.archive.outputs.problems }}
           RUN_ID: ${{ github.run_id }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GH_TOKEN: ${{ github.token }}
