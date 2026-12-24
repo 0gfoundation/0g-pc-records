@@ -5,7 +5,7 @@
 # the check was switched on). A red run means a step failed: no side reachable, a
 # bundle that fails its checks, a second bundle for a certificate, a certificate for
 # the domain that is none of bundled, listed or wildcard, one whose bundles pcverify
-# does not verify, or one revoked because its private key was compromised.
+# does not verify or could not finish checking, or one revoked because its private key was compromised.
 name: mainnet
 
 on:
