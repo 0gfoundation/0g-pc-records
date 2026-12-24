@@ -16,7 +16,8 @@ records are in [0g-pc-trust](https://github.com/0gfoundation/0g-pc-trust)
 
 > **Status:** bundles are being archived, and every run checks Certificate
 > Transparency for `router-api.0g.ai` against them (since the baseline was frozen
-> again on 2026-12-10, unchanged from 2026-12-07).
+> again on 2026-12-10, unchanged from 2026-12-07), with each bundle verified by
+> `pcverify`.
 
 The `staging` workflow and its files track an internal test environment. They
 are not part of what this repository vouches for.
@@ -118,25 +119,23 @@ domain was obtained by an attested gateway and not by someone else.
 
 ## What a green run means today
 
-**Every certificate for the domain is accounted for, and nothing more.** The
-check lists every certificate Certificate Transparency knows for the domain and
-requires each one to have a bundle on file, to be listed in `ct/router-api.0g.ai.json`, or
-to be a wildcard certificate (a [documented gap](https://github.com/0gfoundation/0g-pc-trust/blob/main/docs/trust-model.md#known-gaps)).
+**Every unexpired certificate for the domain is accounted for.** The check lists every
+certificate Certificate Transparency knows for the domain and requires each one to have
+a bundle on file, to be listed in `ct/router-api.0g.ai.json`, or to be a wildcard
+certificate (a [documented gap](https://github.com/0gfoundation/0g-pc-trust/blob/main/docs/trust-model.md#known-gaps)).
 A certificate that is none of these fails the run.
 
-**A bundle on file does not yet show that a certificate came from a CVM.** The
-checks here confirm that a bundle is internally consistent: its files match
-`sha256sum.txt`, the quote's `report_data` field carries that file's digest, and
-the certificate names the domain. They do not verify the quote's signature or its
-measurements, so anyone can make a bundle that passes for any certificate. Whoever
-can write to the `evidence` branch, control the zone the side records are
-published in (`integratenetwork.work`), or intercept the archiver's connections
-to the platform can therefore file one for a certificate of their own and keep it
-from being reported. Holding a certificate for `router-api.0g.ai` and controlling
-where that name points is not enough: bundles are fetched only from each side's
-platform address, never from the domain. Closing this takes verifying each quote (its
-DCAP signature, then its measurements and compose hash against the published
-releases), which is what `pcverify cert` in [0g-pc-e2ee](https://github.com/0gfoundation/0g-pc-e2ee) is for.
+**No bundle on file was found to be false.** [`pcverify`](https://github.com/0gfoundation/0g-pc-e2ee/tree/main/client/cmd/pcverify)
+checks each certificate's bundles: that the quote is signed by genuine TDX hardware, that
+it covers this certificate, and that what it measures is approved code. A certificate
+whose bundles do not verify fails the run, so filing a made-up bundle for a certificate of
+one's own does not keep it from being reported. So does a certificate its CA revoked
+because its private key was compromised.
+
+**It does not say that every check could be finished.** When something `pcverify` needs
+cannot be reached, the certificate is reported as incomplete, a warning (`WARN:` in the
+run's log) and not a failure. The [verification website](https://0gfoundation.github.io/0g-pc-trust/)
+shows each certificate's result.
 
 What holds regardless:
 
@@ -149,11 +148,38 @@ What holds regardless:
   in `ct/router-api.0g.ai.json` by hash, frozen once and reviewed, not by the `not_before`
   date their CA chose.
 
+## When a run is red
+
+The run's log says why. `ALERT:` lines are what the check exists to find:
+
+- `unexplained`: a certificate for the domain that no bundle or list here explains.
+  Someone else may have obtained it.
+- `bundles do not verify`: a certificate with a bundle that does not show it came from
+  approved code.
+- `private key is reported compromised`: its CA revoked it for that reason. Someone else
+  may hold the key, and most browsers accept the certificate until it expires.
+- `now has … different bundles`: a second bundle was filed for a certificate. This one is
+  raised only by the run that files it.
+
+The statuses behind the first three are explained in the
+[monitor's README](https://github.com/0gfoundation/0g-pc-trust/blob/main/monitor/README.md).
+Anything else (`FAIL:`, or a step that ended early) is a check that could not be done.
+
+A red run is also told to a Slack channel, if the repository has the secret
+`SLACK_WEBHOOK_URL` (an incoming webhook): an alert at once, and a check that could not be
+done from the third failed run in a row. Each is repeated once a day while it lasts.
+
 ## Checking the records yourself
 
 ```sh
 go install github.com/0gfoundation/0g-pc-trust/monitor/cmd/pctrust-monitor@<commit>
 git clone https://github.com/0gfoundation/0g-pc-records && cd 0g-pc-records
 git worktree add store origin/evidence
-pctrust-monitor ctcheck -domain router-api.0g.ai -archive store -known ct/router-api.0g.ai.json
+(cd ../0g-pc-e2ee/client/cmd/pcverify && go build -o /tmp/pcverify .) # a clone of 0g-pc-e2ee
+/tmp/pcverify cert -domain router-api.0g.ai -archive store -all -json > /tmp/verified.json
+pctrust-monitor ctcheck -domain router-api.0g.ai -archive store -known ct/router-api.0g.ai.json \
+  -verified /tmp/verified.json
 ```
+
+The commits the workflow uses are `MONITOR_REF` and `PCVERIFY_REF` in
+[`_archive.yml`](.github/workflows/_archive.yml).
