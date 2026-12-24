@@ -57,7 +57,7 @@ on:
 env:
   # pctrust-monitor from github.com/0gfoundation/0g-pc-trust, pinned to a reviewed
   # commit. Change it only in a pull request.
-  MONITOR_REF: 5968225292f2bd3262058ed4e6849944d6c42555
+  MONITOR_REF: a00dcd51d33298bee6f8abf93642ae95a387120e
   # pcverify from github.com/0gfoundation/0g-pc-e2ee, pinned to a reviewed commit.
   # Change it only in a pull request, and keep it equal to PCVERIFY_REF in
   # 0g-pc-trust's web.yml, so that this check and the verification website agree.
