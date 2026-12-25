@@ -17,6 +17,22 @@
       "timestamps": [
         "20261225T081705Z.sigstore.json"
       ]
+    },
+    {
+      "cert_sha256": "85b58a524189cf6964751e25c954cb1e3b5c2e289842c2785160c820e2999659",
+      "crl_sha256": "5c4dfff1068d6ee1373665fec160c910f996164b5d0195bf8730c98458f4b194",
+      "serial": "641aa9836adfe17128b69fd5193213383a7",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "not_after": "2027-03-15T04:56:22Z",
+      "revoked_at": "2026-12-25T09:29:09Z",
+      "reason": "cessationOfOperation",
+      "this_update": "2026-12-25T09:42:12Z",
+      "next_update": "2027-01-03T09:42:11Z",
+      "first_seen": "2026-12-25T09:54:06.386199561Z",
+      "source": "http://ye1.c.lencr.org/40.crl",
+      "timestamps": [
+        "20261225T095406Z.sigstore.json"
+      ]
     }
   ]
 }
