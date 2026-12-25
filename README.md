@@ -131,16 +131,36 @@ revocations/<domain>/
 ```
 
 It does not have to be taken on trust either: the CA signed both the certificate and the
-CRL. In a record's directory,
+CRL. In a record's directory:
 
 ```sh
-openssl crl -inform DER -in crl.der -CAfile chain.pem -noout -text
-openssl x509 -inform DER -in cert.der -noout -serial
+# The certificate, and the one CA certificate that must have signed both it and the CRL.
+openssl x509 -inform DER -in cert.der -out /tmp/cert.pem
+openssl x509 -in chain.pem -out /tmp/issuer.pem # the first in the file
+
+openssl dgst -sha256 cert.der                                                              # 1
+openssl verify -no_check_time -untrusted chain.pem /tmp/issuer.pem                         # 2
+openssl verify -no_check_time -partial_chain -trusted /tmp/issuer.pem /tmp/cert.pem        # 3
+openssl crl -inform DER -in crl.der -CAfile /tmp/issuer.pem -noout                         # 4
+
+serial=$(openssl x509 -in /tmp/cert.pem -noout -serial | cut -d= -f2)
+openssl crl -inform DER -in crl.der -noout -text | grep -A 4 "Serial Number: $serial\$"    # 5
 ```
 
-check the CRL's signature and print what it lists, and the serial number to look for in
-it. Whether the root at the end of `chain.pem` is one to trust is for the reader to
-decide. A certificate has a second record if its CA later changed the reason to
+The record holds only if every one of these does:
+
+1. prints the `<cert_sha256>` the record is filed under;
+2. ends in `OK`: a root this machine trusts vouches for the CA;
+3. ends in `OK`: that CA issued the certificate;
+4. prints `verify OK`: that CA signed the CRL (read the output: the exit status is 0 either way);
+5. prints the certificate's entry in the CRL: when it was revoked and, if the CA gave one,
+   why. What follows a next `Serial Number:` line is about another certificate.
+
+Checking against all of `chain.pem` at once is not enough. It could hold a second
+certificate with the CA's name and somebody else's key, and the CRL could be signed with
+that.
+
+A certificate has a second record if its CA later changed the reason to
 `keyCompromise`. The [monitor's README](https://github.com/0gfoundation/0g-pc-trust/blob/main/monitor/README.md#keeping-revocations)
 has the details.
 
@@ -197,9 +217,21 @@ The run's log says why. `ALERT:` lines are what the check exists to find:
 The statuses behind the first three are explained in the
 [monitor's README](https://github.com/0gfoundation/0g-pc-trust/blob/main/monitor/README.md).
 Anything else (`FAIL:`, or a step that ended early) is a check that could not be done,
-most often because something it reads could not be reached. One of them needs a look if it
-stays: `bundles pcverify could not finish checking`. Whoever files a bundle can make it one
-that never finishes, so until it does, treat its certificate as unexplained.
+most often because something it reads could not be reached, and the next run does it. These
+do not go away by waiting:
+
+- `what shows it is not on file`: Cert Spotter reports a certificate revoked, or its key
+  compromised, and the CRL that shows it could not be filed. **There is only until the
+  certificate expires to file it**; after that its CA no longer lists it, and the evidence
+  is lost for good. The rest of the line says why. If it lasts more than a few hours, save
+  the CRL by hand while finding out: its URL is in the certificate
+  (`openssl x509 -noout -ext crlDistributionPoints`).
+- A path under `evidence/`, `ct-history/` or `revocations/` on the `evidence` branch, with
+  what is wrong with it: a file there is no longer what was filed. Every run fails until it
+  is put back from the branch's history (`git log -- <path>`). Find out what changed it:
+  nothing but the workflow should write there.
+- `bundles pcverify could not finish checking`, if it stays. Whoever files a bundle can make
+  it one that never finishes, so until it does, treat its certificate as unexplained.
 
 A red run is also told to a Slack channel, if the repository has the secret
 `SLACK_WEBHOOK_URL` (an incoming webhook): an alert at once, and a check that could not be
