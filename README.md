@@ -110,8 +110,12 @@ checked against Certificate Transparency itself, which anyone can read.
   removed, except when a run signed a record and could not push it. The next run files
   the same bytes again, unless by then the CA had issued a newer CRL, Cert Spotter had
   replaced that precertificate with its certificate, or the certificate had expired.
-  Looking a certificate's digest up in CT tells those from a removal. `first_seen` and
-  the source are not timestamped.
+  Looking a certificate's digest up in CT tells those from a removal. A CRL's cannot be:
+  CT holds no CRLs, and the CA serves only its latest. For one, the certificate that
+  signed the entry names the workflow run it comes from, and that run's log says which
+  record it filed and whether the push failed. GitHub deletes logs after at most 90 days;
+  after that an entry for a CRL that names no directory cannot be told from a removal.
+  `first_seen` and the source are not timestamped.
 
 ## Revocations
 
@@ -131,7 +135,9 @@ revocations/<domain>/
 ```
 
 It does not have to be taken on trust either: the CA signed both the certificate and the
-CRL. In a record's directory:
+CRL. In a record's directory, with OpenSSL 3 (the `openssl` that comes with macOS is
+LibreSSL and stops at `unknown option`; run `brew install openssl` and
+`export PATH="$(brew --prefix openssl)/bin:$PATH"` first):
 
 ```sh
 # The certificate, and the one CA certificate that must have signed both it and the CRL.
@@ -147,12 +153,13 @@ serial=$(openssl x509 -in /tmp/cert.pem -noout -serial | cut -d= -f2)
 openssl crl -inform DER -in crl.der -noout -text | grep -A 4 "Serial Number: $serial\$"    # 5
 ```
 
-The record holds only if every one of these does:
+The record holds only if every one of these does. (A command that stops at an option it does
+not know has checked nothing, and says nothing about the record.)
 
 1. prints the `<cert_sha256>` the record is filed under;
 2. ends in `OK`: a root this machine trusts vouches for the CA;
 3. ends in `OK`: that CA issued the certificate;
-4. prints `verify OK`: that CA signed the CRL (read the output: the exit status is 0 either way);
+4. prints `verify OK`: that CA signed the CRL (read the output, not the exit status);
 5. prints the certificate's entry in the CRL: when it was revoked and, if the CA gave one,
    why. What follows a next `Serial Number:` line is about another certificate.
 
@@ -224,8 +231,9 @@ do not go away by waiting:
   compromised, and the CRL that shows it could not be filed. **There is only until the
   certificate expires to file it**; after that its CA no longer lists it, and the evidence
   is lost for good. The rest of the line says why. If it lasts more than a few hours, save
-  the CRL by hand while finding out: its URL is in the certificate
-  (`openssl x509 -noout -ext crlDistributionPoints`).
+  the CRL by hand while finding out. This prints its URL, for `curl -O` (any `openssl`
+  will do): `openssl x509 -noout -text -in cert-<domain>.pem | grep 'URI:.*\.crl'`, with
+  the file from the certificate's `bundle/`.
 - A path under `evidence/`, `ct-history/` or `revocations/` on the `evidence` branch, with
   what is wrong with it: a file there is no longer what was filed. Every run fails until it
   is put back from the branch's history (`git log -- <path>`). Find out what changed it:
