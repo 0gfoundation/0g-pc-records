@@ -645,6 +645,23 @@
       "timestamps": [
         "20261218T052508Z.sigstore.json"
       ]
+    },
+    {
+      "cert_sha256": "32be99ae5a09913ddc159c88896bc219396694b70bc0e06f8ad1516aa6594168",
+      "tbs_sha256": "6c36ccc8afd6f96759c49025f8f4505cfde898b93a53be923221e6543cf7e572",
+      "precert": false,
+      "spki_sha256": "c0d22a12b03df56dc6c51ca37bf4179fc24184d5dc25e423ad6d6214cd139162",
+      "serial": "653471a0284e4b4fe04efa9e896573ecac1",
+      "issuer": "CN=YE2,O=Let's Encrypt,C=US",
+      "dns_names": [
+        "router-api-staging.0g.ai"
+      ],
+      "not_before": "2026-12-25T08:11:44Z",
+      "not_after": "2027-03-25T08:11:43Z",
+      "first_seen": "2026-12-25T09:26:19.258933206Z",
+      "timestamps": [
+        "20261225T092619Z.sigstore.json"
+      ]
     }
   ]
 }
