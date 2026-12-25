@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "domain": "router-api-staging.0g.ai",
+  "records": [
+    {
+      "cert_sha256": "05bd9f458eff6f6df0de3e5e0cf1c2a5bb84e688652a70809cbbdcd14c95c0ce",
+      "crl_sha256": "b3620d8a8d1a646238dfa6f6486bfab3c832ff46457633a2c194f3b21e8cc39d",
+      "serial": "5df0dd89f34067f29664baf43e0c347a333",
+      "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+      "not_after": "2027-03-03T08:54:24Z",
+      "revoked_at": "2026-12-25T07:41:03Z",
+      "reason": "cessationOfOperation",
+      "this_update": "2026-12-25T07:57:18Z",
+      "next_update": "2027-01-03T07:57:17Z",
+      "first_seen": "2026-12-25T08:17:05.908454083Z",
+      "source": "http://ye1.c.lencr.org/52.crl",
+      "timestamps": [
+        "20261225T081705Z.sigstore.json"
+      ]
+    }
+  ]
+}
