@@ -64,6 +64,21 @@
       ]
     },
     {
+      "cert_sha256": "87f5898d4eae4df1ec808886c2cbd708af43a15af6e30023b12676977397bcb4",
+      "quote_sha256": "4eeb66763389e0a205229d8730df987c319b47df913aa73fb0414367d66272ce",
+      "spki_sha256": "71857c3db9a4a97bfb45880b60153bfdbb75fbb9534defeb2b2c96cb942bd3b8",
+      "not_before": "2026-12-18T04:19:04Z",
+      "not_after": "2027-03-18T04:19:03Z",
+      "first_seen": "2026-12-27T11:24:39.60695316Z",
+      "compose_hash": "7f87d6fe55624e7efc8517cd24f73f79452b2f35514f91abeccfe7778651a958",
+      "collateral": [
+        "20261227T112439Z.json"
+      ],
+      "timestamps": [
+        "20261227T112439Z.sigstore.json"
+      ]
+    },
+    {
       "cert_sha256": "32be99ae5a09913ddc159c88896bc219396694b70bc0e06f8ad1516aa6594168",
       "quote_sha256": "c85ab301d9410ee3f8f7f8d4ae0f69999f69a9cfb99b4947962655ae9e8ec47f",
       "spki_sha256": "c0d22a12b03df56dc6c51ca37bf4179fc24184d5dc25e423ad6d6214cd139162",
