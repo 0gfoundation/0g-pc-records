@@ -92,6 +92,21 @@
       "timestamps": [
         "20261225T091443Z.sigstore.json"
       ]
+    },
+    {
+      "cert_sha256": "838cec633fb7715cca7586021129b9bd604963e81badd01cbab0d6734e3eefd3",
+      "quote_sha256": "7eafb256c16518773ad8a970e0eb94d422af18a8288dbb5d07eba947242fde14",
+      "spki_sha256": "a433e613d8ca590e0b1da1aae91cb44e9058d97748885ff6e0a87595db7f7c3c",
+      "not_before": "2026-12-31T05:24:18Z",
+      "not_after": "2027-03-31T05:24:17Z",
+      "first_seen": "2026-12-31T06:38:51.135522218Z",
+      "compose_hash": "d22b23f632537a02f2eaa8598f9b2d1ba26b98d48823e8f860df1cbd75828725",
+      "collateral": [
+        "20261231T063851Z.json"
+      ],
+      "timestamps": [
+        "20261231T063851Z.sigstore.json"
+      ]
     }
   ],
   "app_compose": [
@@ -99,6 +114,7 @@
     "7f87d6fe55624e7efc8517cd24f73f79452b2f35514f91abeccfe7778651a958",
     "81497faf65bf0b365a91a66117cb0af06ce4a2e33a4820cf2f7ac431c5719b2c",
     "817854452dd391efd049e5871f3a6a4ea49fc330e736a8da123b1f23cc4b4bbe",
-    "bb19c75e19907b84121b77e6803ceb99b42bc0acf9f4289cd5149d233412650c"
+    "bb19c75e19907b84121b77e6803ceb99b42bc0acf9f4289cd5149d233412650c",
+    "d22b23f632537a02f2eaa8598f9b2d1ba26b98d48823e8f860df1cbd75828725"
   ]
 }

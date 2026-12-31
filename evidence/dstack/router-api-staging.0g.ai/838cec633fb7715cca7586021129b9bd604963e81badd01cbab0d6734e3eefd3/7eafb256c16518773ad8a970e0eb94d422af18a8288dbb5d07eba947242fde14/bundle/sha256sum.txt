@@ -1,0 +1,2 @@
+0bb89177289d0ced86482ce87716f8f8564ddc5e242c31a25a4d8070fdee83a0  acme-account.json
+8bf3a4360587056c9460a83d68685bf9d28701b95fca1f0b771b81f59eba9a94  cert-router-api-staging.0g.ai.pem
