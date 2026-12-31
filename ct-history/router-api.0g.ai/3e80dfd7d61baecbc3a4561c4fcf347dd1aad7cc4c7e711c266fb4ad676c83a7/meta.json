@@ -1,0 +1,18 @@
+{
+  "first_seen": "2026-12-31T05:48:25.631450538Z",
+  "source": "certspotter issuance 19365695823",
+  "summary": {
+    "cert_sha256": "3e80dfd7d61baecbc3a4561c4fcf347dd1aad7cc4c7e711c266fb4ad676c83a7",
+    "tbs_sha256": "9b8fe0ff77a6e885765564db0c696975d2f8eb4e02686a2dc987ea46562fc67b",
+    "precert": true,
+    "spki_sha256": "c4682e4a61619bbf3cbc657d96d58c14bebab78eac4a21129a2fb6491c4fc28b",
+    "serial": "c8598f60958a2b570ea1040d2aa055a9",
+    "issuer": "CN=WE6,O=Google Trust Services,C=US",
+    "dns_names": [
+      "0g.ai",
+      "*.0g.ai"
+    ],
+    "not_before": "2026-12-31T04:00:41Z",
+    "not_after": "2027-03-31T05:00:29Z"
+  }
+}
