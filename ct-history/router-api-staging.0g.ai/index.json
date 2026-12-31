@@ -662,6 +662,42 @@
       "timestamps": [
         "20261225T092619Z.sigstore.json"
       ]
+    },
+    {
+      "cert_sha256": "53e8c2fe5594ff6c232ecafbb3b0baacba6370168e7a3d173e490443e798a08e",
+      "tbs_sha256": "e250ad71bdaca528fcc581131a45fbcc0a28691f6fab3df2bce4b7e9cd86f6e6",
+      "precert": true,
+      "spki_sha256": "ced4ceac428b37bf9532440e5f6feb7b7f1c9a272a7ab561e8aee270558eabb4",
+      "serial": "de826e1680954a8b0e9c1e2d6144f820",
+      "issuer": "CN=WR1,O=Google Trust Services,C=US",
+      "dns_names": [
+        "0g.ai",
+        "*.0g.ai"
+      ],
+      "not_before": "2026-12-31T04:00:21Z",
+      "not_after": "2027-03-31T04:58:46Z",
+      "first_seen": "2026-12-31T05:14:39.428057957Z",
+      "timestamps": [
+        "20261231T051439Z.sigstore.json"
+      ]
+    },
+    {
+      "cert_sha256": "3e80dfd7d61baecbc3a4561c4fcf347dd1aad7cc4c7e711c266fb4ad676c83a7",
+      "tbs_sha256": "9b8fe0ff77a6e885765564db0c696975d2f8eb4e02686a2dc987ea46562fc67b",
+      "precert": true,
+      "spki_sha256": "c4682e4a61619bbf3cbc657d96d58c14bebab78eac4a21129a2fb6491c4fc28b",
+      "serial": "c8598f60958a2b570ea1040d2aa055a9",
+      "issuer": "CN=WE6,O=Google Trust Services,C=US",
+      "dns_names": [
+        "0g.ai",
+        "*.0g.ai"
+      ],
+      "not_before": "2026-12-31T04:00:41Z",
+      "not_after": "2027-03-31T05:00:29Z",
+      "first_seen": "2026-12-31T05:14:39.428057957Z",
+      "timestamps": [
+        "20261231T051439Z.sigstore.json"
+      ]
     }
   ]
 }
