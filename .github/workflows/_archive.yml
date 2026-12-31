@@ -63,7 +63,7 @@ env:
   # pcverify from github.com/0gfoundation/0g-pc-e2ee, pinned to a reviewed commit.
   # Change it only in a pull request, and keep it equal to PCVERIFY_REF in
   # 0g-pc-trust's web.yml, so that this check and the verification website agree.
-  PCVERIFY_REF: 150ad8a6799b089622cf082a5f0d28cb95a17fb7
+  PCVERIFY_REF: 161c9cda7bce2b72aa59006006942280282695c9
   EVIDENCE_BRANCH: evidence
   # cosign, which obtains the quote and certificate timestamps: the release binary from
   # github.com/sigstore/cosign, pinned by SHA-256. To change it, verify the new
@@ -168,7 +168,7 @@ jobs:
         # Exit 1 (a certificate failed or is revoked) and 3 (one is incomplete) are
         # results for the next step to judge. Anything else is a broken run, and the
         # next step goes ahead without a report.
-        # GITHUB_TOKEN raises the rate limit of the release list mainnet's stand-in reads.
+        # GITHUB_TOKEN raises the rate limit of the release list, read only for an environment with no registry (none today).
         if: always() && steps.pcverify.outcome == 'success'
         timeout-minutes: 5
         env:
